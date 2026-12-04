@@ -15,9 +15,9 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap">
 <style>
 :root{
-  --bg:#eef4f6; --card:#fff; --ink:#0f1f24; --sub:#45565c; --line:#d6e1e5; --field:#f4f8f9; --field-line:#5c6d73;
+  --bg:#eef4f6; --card:#fff; --ink:#0f1f24; --sub:#3d4e54; --line:#d6e1e5; --field:#f4f8f9; --field-line:#5c6d73;
   --brand:#0e7490; --brand-ink:#0b5c72; --brand-soft:#dcf0f6; --on-brand:#fff;
-  --band:#0c3b4a; --band-sub:#c3e3ec; --sky:#7dd3fc; --good:#15803d; --good-soft:#e3f5e8; --warn:#b45309;
+  --band:#0c3b4a; --band-sub:#c3e3ec; --sky:#7dd3fc; --good:#166534; --good-soft:#e3f5e8; --warn:#b45309;
   color-scheme:light;
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
@@ -44,7 +44,7 @@ a{color:var(--brand-ink)}
 .band{background:var(--band);color:#fff;padding:10px 0 46px}
 .top{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:44px}
 .brand{display:flex;align-items:center;gap:8px;font-weight:700;margin:0}
-.fontbtn{font:inherit;font-size:.9375rem;font-weight:700;min-height:44px;padding:0 12px;border-radius:12px;border:1.5px solid rgba(255,255,255,.55);background:transparent;color:#fff;cursor:pointer;display:flex;align-items:center;gap:6px}
+.fontbtn{font:inherit;font-size:.9375rem;font-weight:700;min-height:44px;padding:0 12px;border-radius:12px;border:1.5px solid rgba(255,255,255,.75);background:rgba(255,255,255,.12);color:#fff;cursor:pointer;display:flex;align-items:center;gap:6px}
 .fontbtn[aria-pressed="true"]{background:#fff;color:var(--band)}
 .fontbtn .g{font-size:1.125rem;line-height:1}
 h1{font-size:1.75rem;line-height:1.3;margin:10px 0 6px;letter-spacing:-.01em}
@@ -64,12 +64,15 @@ h2:focus{outline:none}
 .it .ic{flex:none;width:40px;height:40px;border-radius:12px;background:var(--brand-soft);color:var(--brand-ink);display:flex;align-items:center;justify-content:center}
 .it .tx{flex:1;min-width:0}
 .it .nm{font-weight:700;font-size:1rem;display:block}
-.it .hn{font-size:.8125rem;color:var(--sub);display:block}
+.it .hn{font-size:.875rem;color:var(--sub);display:block;line-height:1.4}
 .stp{flex:none;display:flex;align-items:center;gap:2px}
 .stp button{font:inherit;width:44px;height:44px;border-radius:12px;border:1.5px solid var(--field-line);background:var(--card);color:var(--ink);font-size:1.375rem;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center}
 .stp button:disabled{opacity:.35;cursor:not-allowed}
-.stp output{min-width:2.6em;text-align:center;font-weight:700;font-size:1.125rem;font-variant-numeric:tabular-nums}
-.stp output small{display:block;font-size:.6875rem;font-weight:500;color:var(--sub);margin-top:-2px}
+.stp .vb{display:flex;flex-direction:column;align-items:center;width:3.2em}
+.stp input{font:inherit;width:100%;min-height:36px;text-align:center;font-weight:700;font-size:1.125rem;font-variant-numeric:tabular-nums;border:1.5px solid transparent;border-bottom-color:var(--field-line);border-radius:8px;background:transparent;color:var(--ink);padding:0;-moz-appearance:textfield}
+.stp input:focus{border-color:var(--brand);background:var(--card)}
+.stp input::-webkit-outer-spin-button,.stp input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.stp .vb small{display:block;font-size:.75rem;font-weight:500;color:var(--sub);line-height:1.2}
 .avgbtn{font:inherit;font-size:.875rem;font-weight:700;color:var(--brand-ink);background:none;border:0;min-height:44px;padding:0;margin:4px 0 0;cursor:pointer;text-decoration:underline}
 
 .res{margin:0 0 14px;padding:16px;border-radius:16px;background:var(--band);color:#fff}
@@ -83,6 +86,8 @@ h2:focus{outline:none}
 .cmp .fl{height:100%;border-radius:6px;background:rgba(255,255,255,.55);transition:width .35s}
 .cmp .me .fl{background:var(--sky)}
 .cmp b{text-align:right;font-variant-numeric:tabular-nums}
+.res .note{margin:10px 0 0;padding:8px 10px;border-radius:10px;background:rgba(125,211,252,.16);font-size:.875rem;color:#fff}
+.chip{display:inline-block;margin:12px 0 0;padding:6px 12px;border-radius:999px;background:rgba(125,211,252,.16);color:#fff;font-size:.875rem;font-weight:500}
 .res .src1{margin:10px 0 0;font-size:.8125rem;color:var(--band-sub)}
 
 .swaps{display:grid;gap:10px;margin:0;padding:0;list-style:none}
@@ -93,6 +98,7 @@ h2:focus{outline:none}
 .sw input:checked + label .bx{background:var(--brand);border-color:var(--brand);color:var(--on-brand)}
 .sw input:focus-visible + label{outline:3px solid var(--brand);outline-offset:2px}
 .sw input:disabled + label{opacity:.5;cursor:not-allowed}
+.swaps.full .sw input:not(:checked):not(:disabled) + label{border-style:dashed;opacity:.7}
 .sw .st{flex:1;min-width:0}
 .sw .t1{font-weight:700;display:block}
 .sw .t2{font-size:.875rem;color:var(--sub);display:block}
@@ -106,9 +112,11 @@ h2:focus{outline:none}
 .plan ol{margin:10px 0 0;padding-left:1.3em}
 .plan li{margin:2px 0}
 .plan .money{margin:8px 0 0;font-size:.9375rem}
-.weeks{display:flex;gap:8px;margin:12px 0 0;flex-wrap:wrap;align-items:center}
-.weeks .wl{font-size:.875rem;color:var(--sub);width:100%}
-.weeks button{font:inherit;font-size:.875rem;font-weight:700;min-width:64px;min-height:44px;border-radius:12px;border:1.5px solid var(--good);background:var(--card);color:var(--ink);cursor:pointer}
+.plan .as{margin:6px 0 0;font-size:.875rem;color:var(--sub)}
+.plan .crowd{margin:10px 0 0;padding:10px 12px;border-radius:12px;background:var(--card);font-size:.9375rem}
+.weeks{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0 0}
+.weeks .wl{font-size:.875rem;color:var(--sub);grid-column:1/-1}
+.weeks button{font:inherit;font-size:.875rem;font-weight:700;min-width:0;min-height:44px;border-radius:12px;border:1.5px solid var(--good);background:var(--card);color:var(--ink);cursor:pointer}
 .weeks button[aria-pressed="true"]{background:var(--good);color:#fff}
 :root[data-theme="dark"] .weeks button[aria-pressed="true"]{color:#04150a}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .weeks button[aria-pressed="true"]{color:#04150a}}
@@ -117,6 +125,10 @@ h2:focus{outline:none}
 .act{font:inherit;font-weight:700;font-size:.9375rem;min-height:52px;border-radius:14px;border:1.5px solid var(--brand);background:var(--card);color:var(--brand-ink);cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;padding:8px 10px;text-align:center}
 .act.main{background:var(--brand);color:var(--on-brand)}
 .act[aria-disabled="true"]{background:var(--field);border-color:var(--line);color:var(--sub);cursor:not-allowed}
+.saved{margin:14px 0 0;padding:14px;border-radius:14px;background:var(--band);color:#fff;text-align:center}
+.saved p{margin:0 0 10px;color:var(--band-sub)}
+.saved b{color:#fff}
+.saved a{display:flex;align-items:center;justify-content:center;min-height:48px;border-radius:12px;background:var(--sky);color:#04202b;font-weight:700;text-decoration:none}
 .hint{margin:10px 0 0;font-size:.875rem;color:var(--sub);text-align:center}
 
 .why{display:grid;gap:12px;margin:0;padding:0;list-style:none}
@@ -134,8 +146,12 @@ h2:focus{outline:none}
 .vote h2{color:#fff}
 .vote p{margin:6px 0 14px;color:var(--band-sub)}
 .vote a{display:flex;align-items:center;justify-content:center;min-height:52px;border-radius:14px;background:var(--sky);color:#04202b;font-weight:700;text-decoration:none}
+.mini{position:fixed;left:0;right:0;top:0;z-index:30;background:var(--band);color:#fff;padding:calc(8px + env(safe-area-inset-top)) 16px 8px;display:flex;justify-content:center;gap:14px;font-size:.9375rem;transform:translateY(-110%);transition:transform .2s;box-shadow:0 4px 14px rgba(0,0,0,.2)}
+.mini.on{transform:none}
+.mini b{color:var(--sky);font-variant-numeric:tabular-nums}
+.mini .mc b{color:#86efac}
 footer{text-align:center;font-size:.875rem;color:var(--sub);padding:8px 16px 40px}
-.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translate(-50%,140%);max-width:calc(100% - 32px);width:max-content;background:#0f1f24;color:#fff;padding:12px 16px;border-radius:12px;font-size:.9375rem;z-index:40;transition:transform .25s;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.toast{position:fixed;left:50%;top:calc(56px + env(safe-area-inset-top));transform:translate(-50%,-260%);max-width:calc(100% - 32px);width:max-content;background:#0f1f24;color:#fff;padding:12px 16px;border-radius:12px;font-size:.9375rem;z-index:40;transition:transform .25s;box-shadow:0 8px 24px rgba(0,0,0,.25)}
 .toast:not(.on){visibility:hidden;transition:transform .25s,visibility 0s .25s}
 .toast.on{transform:translate(-50%,0)}
 @media (max-width:420px){.it .ic{display:none}.it{gap:8px;padding:8px 10px}}
@@ -151,8 +167,9 @@ footer{text-align:center;font-size:.875rem;color:var(--sub);padding:8px 16px 40p
       <p class="brand"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 2h6v3l2 3v12a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2V8l2-3z" fill="currentColor"/></svg>내 플라스틱 1년 치</p>
       <button type="button" class="fontbtn" id="btnFont" aria-pressed="false"><span class="g" aria-hidden="true">가</span>글자 크게</button>
     </div>
-    <h1>내가 1년에 버리는 플라스틱,<br><em>30초면</em> 보여요</h1>
-    <p class="lead">한국인 1명은 1년에 일회용 플라스틱 <b>약 19kg</b>을 써요. 내 숫자를 보고, 바꿀 습관 3개만 골라 보세요.</p>
+    <h1>내가 1년에 쓰는 일회용 플라스틱,<br><em>30초면</em> 보여요</h1>
+    <p class="lead">한국인 1명은 1년에 일회용 플라스틱 <b>약 19kg</b>을 써요. 장바구니 하나만 들고 다녀도 평균 <b>10kg</b>이 줄어요. 내 숫자를 보고, 바꿀 습관을 골라 보세요.</p>
+    <p class="chip">네덜란드의 플라스틱 기록 앱을 한국 숫자로 다시 만들었어요</p>
   </div>
 </header>
 
@@ -160,7 +177,7 @@ footer{text-align:center;font-size:.875rem;color:var(--sub);padding:8px 16px 40p
 <section class="card" id="count" aria-labelledby="h1s">
   <span class="step">1단계 · 30초</span>
   <h2 id="h1s" tabindex="-1">일주일에 몇 개 쓰나요?</h2>
-  <p class="desc">처음 숫자는 한국인 평균이에요. 아래에서 내 생활에 맞게 +, −로 바꿔 보세요.</p>
+  <p class="desc">아래 숫자를 내 생활에 맞게 바꾸면 바로 계산돼요. 숫자를 눌러 직접 입력해도 돼요.</p>
   <div class="res" aria-live="polite" aria-atomic="true">
     <p class="rh">이대로면 1년에</p>
     <p class="rn"><span id="rKg">0kg</span><small id="rCnt">0개</small></p>
@@ -169,6 +186,7 @@ footer{text-align:center;font-size:.875rem;color:var(--sub);padding:8px 16px 40p
       <div class="row me"><span>나</span><div class="tr"><div class="fl" id="fMe"></div></div><b id="bMe">-</b></div>
       <div class="row"><span>한국 평균</span><div class="tr"><div class="fl" id="fAvg"></div></div><b>19kg</b></div>
     </div>
+    <p class="note" id="rNote">지금은 한국인 평균값이에요. 아래 숫자를 바꾸면 <b>내 결과</b>가 나와요.</p>
     <p class="src1">평균: 그린피스·충남대 조사(2020년 소비 기준). 품목별 무게는 같은 조사의 개수와 무게로 계산했어요.</p>
   </div>
   <div class="items" id="items"></div>
@@ -179,26 +197,29 @@ footer{text-align:center;font-size:.875rem;color:var(--sub);padding:8px 16px 40p
 <section class="card" id="plan" aria-labelledby="h2s">
   <span class="step">2단계 · 30초</span>
   <h2 id="h2s">바꿀 습관을 최대 3개 고르세요</h2>
-  <p class="desc">줄어드는 양이 큰 순서예요. 쉬운 것부터 골라도 돼요.</p>
+  <p class="desc">줄어드는 양이 큰 순서예요. 오른쪽 숫자는 그 품목을 모두 바꿨을 때의 최대치예요.</p>
   <ul class="swaps" id="swaps"></ul>
   <p class="pick" id="pickMsg" aria-live="polite"></p>
 
   <div class="plan" id="planBox" hidden>
-    <p class="ph">약속을 지키면 1년에</p>
+    <p class="ph">약속을 지키면 1년에 최대</p>
     <p class="pn" id="pKg">-</p>
     <p class="pl" id="pLine"></p>
+    <p class="as">고른 품목을 모두 바꿨을 때 기준이에요. 절반만 지켜도 절반이 줄어요.</p>
     <ol id="pList"></ol>
     <p class="money" id="pMoney"></p>
+    <p class="crowd" id="pCrowd"></p>
     <div class="weeks" role="group" aria-label="4주 체크">
       <span class="wl">지킨 주를 눌러 체크해요 (이 기기에만 저장돼요)</span>
     </div>
   </div>
 
   <div class="acts">
-    <button type="button" class="act main" id="btnCard" style="grid-column:1/-1">약속 카드 이미지 저장</button>
-    <button type="button" class="act" id="btnShare">친구에게 보내기</button>
-    <a class="act" href="https://seonbom.com/expo" target="_blank" rel="noopener">투표하러 가기<span class="sr-only">(새 창)</span></a>
+    <button type="button" class="act main" id="btnCard" style="grid-column:1/-1" aria-describedby="actHint">약속 카드 이미지 저장</button>
+    <button type="button" class="act" id="btnShare" aria-describedby="actHint">친구에게 보내기</button>
+    <a class="act" href="https://seonbom.com/expo" target="_blank" rel="noopener">이 앱에 한 표 주기<span class="sr-only">(새 창)</span></a>
   </div>
+  <div class="saved" id="saved" hidden><p><b>카드를 저장했어요.</b> 써 보니 괜찮았다면, 선봄 AI 박람회에서 한 표가 큰 힘이 돼요.</p><a href="https://seonbom.com/expo" target="_blank" rel="noopener">'내 플라스틱 1년 치'에 투표하기<span class="sr-only">(새 창)</span></a></div>
   <p class="hint" id="actHint">습관을 1개 이상 고르면 카드를 만들 수 있어요.</p>
 </section>
 
@@ -206,8 +227,8 @@ footer{text-align:center;font-size:.875rem;color:var(--sub);padding:8px 16px 40p
   <h2 id="h-why">왜 이렇게 만들었나요?</h2>
   <ul class="why" style="margin-top:12px">
     <li><span class="n">1,312개<small>1인당 1년</small></span><p><b>한국은 일회용품을 많이 써요</b>2020년 기준 1인당 비닐봉투 533개, 배달 용기 568개, 생수병 109개, 플라스틱 컵 102개를 썼어요(그린피스·충남대 조사).</p></li>
-    <li><span class="n">네덜란드<small>해외 사례</small></span><p><b>내 플라스틱을 직접 세는 앱</b>네덜란드 플라스틱 수프 재단의 'My Little Plastic Footprint'는 내 사용량을 보고 하나씩 줄이게 돕는 앱이에요. 같은 방식의 한국어 서비스는 찾지 못해 한국 품목과 숫자로 새로 만들었어요.</p></li>
-    <li><span class="n">약속<small>행동 연구</small></span><p><b>구체적으로 약속하면 더 잘 지켜요</b>호텔 투숙객에게 수건 재사용을 구체적으로 약속하게 하자 재사용이 늘었고(Baca-Motes 외, 2013), 비닐봉투에 5센트만 부과해도 사용이 크게 줄었어요(Homonoff, 2018).</p></li>
+    <li><span class="n">네덜란드<small>해외 사례</small></span><p><b>내 플라스틱을 직접 세는 앱</b>네덜란드 플라스틱 수프 재단의 'My Little Plastic Footprint'는 내 사용량을 보고 하나씩 줄이게 돕는 앱이에요. 한국에도 그린피스의 '플콕조사'처럼 사용량을 기록하는 시민 조사는 있지만, 30초 계산에서 약속 카드까지 이어지는 서비스는 찾지 못해 한국 품목과 숫자로 만들었어요.</p></li>
+    <li><span class="n">약속<small>행동 연구</small></span><p><b>구체적으로 약속하면 더 잘 지켜요</b>미국 호텔 실험에서 수건을 다시 쓰겠다고 구체적으로 약속한 손님이 실제로 더 많이 다시 썼어요. 작은 계기도 힘이 커서, 미국 워싱턴 근교에서는 봉투값 5센트만 받아도 봉투 사용이 크게 줄었어요.</p></li>
   </ul>
   <details class="src">
     <summary>출처와 계산 방법</summary>
@@ -218,6 +239,8 @@ footer{text-align:center;font-size:.875rem;color:var(--sub);padding:8px 16px 40p
       <li lang="en">Homonoff, T. A. (2018). Can Small Incentives Have Large Effects? The Impact of Taxes versus Bonuses on Disposable Bag Use. American Economic Journal: Economic Policy, 10(4), 177–210.</li>
       <li lang="en">Plastic Soup Foundation, My Little Plastic Footprint (app).</li>
       <li>텀블러 할인은 카페마다 달라요. 계산에는 1잔 300원을 썼어요.</li>
+      <li>습관별 줄어드는 양은 그 품목을 모두 바꿨을 때의 최대치예요(배달은 주 1번, 용기 3개 기준). '100명 중 1명' 계산은 인구 5,170만 명 기준이에요.</li>
+      <li>그린피스 '플콕조사'는 시민이 일주일 동안 쓴 플라스틱을 기록하는 조사예요.</li>
     </ol>
   </details>
 </section>
@@ -228,6 +251,7 @@ footer{text-align:center;font-size:.875rem;color:var(--sub);padding:8px 16px 40p
   <a href="https://seonbom.com/expo" target="_blank" rel="noopener">'내 플라스틱 1년 치'에 한 표 주기<span class="sr-only">(새 창)</span></a>
 </section>
 </main>
+<div class="mini" id="mini" aria-hidden="true"><span>내 1년 <b id="mKg">-</b></span><span class="mc" id="mCut" hidden>약속 <b id="mCutKg">-</b></span></div>
 <footer>회원가입·서버 저장 없이 무료 · 고른 내용은 이 기기에만 있어요</footer>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <canvas id="cv" width="1080" height="1920" hidden></canvas>
@@ -242,9 +266,9 @@ footer{text-align:center;font-size:.875rem;color:var(--sub);padding:8px 16px 40p
     bag:'<path d="M5 8h14l-1 13H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/>'
   };
   const ITEMS=[
-    {k:'deliv',name:'배달·포장 용기',hint:'배달 1번에 보통 2~4개',g:9.3,avg:11,max:60},
+    {k:'deliv',name:'배달·포장 용기',hint:'배달 1번에 2~4개 · 주 3번이면 약 9개',g:9.3,avg:11,max:60},
     {k:'bag',name:'비닐봉투',hint:'장보기·편의점·택배 포함',g:20.1,avg:10,max:60},
-    {k:'pet',name:'생수 페트병',hint:'500ml·2L 모두',g:14.7,avg:2,max:40},
+    {k:'pet',name:'생수 페트병',hint:'500ml·2L 모두 1병씩 세요',g:14.7,avg:2,max:40},
     {k:'cup',name:'일회용 플라스틱 컵',hint:'카페 아이스 음료 컵',g:13.7,avg:2,max:40}
   ];
   const AVG_KG=19;
@@ -252,7 +276,7 @@ footer{text-align:center;font-size:.875rem;color:var(--sub);padding:8px 16px 40p
     {k:'deliv1',item:'deliv',t1:'배달을 일주일에 1번 줄이기',t2:'포장해 오거나 집밥으로 바꿔요. 배달 1번에 용기 3개로 계산',cut:n=>Math.min(n,3),say:'배달 주 1번 줄이기'},
     {k:'bag',item:'bag',t1:'장바구니·에코백 들고 다니기',t2:'가방에 접는 장바구니를 하나 넣어 둬요',cut:n=>n,say:'장바구니 들고 다니기'},
     {k:'pet',item:'pet',t1:'생수 대신 정수기·수돗물 + 물병',t2:'집과 회사에서 물병에 받아 마셔요',cut:n=>n,say:'생수 대신 물병 쓰기'},
-    {k:'cup',item:'cup',t1:'카페에서 텀블러 쓰기',t2:'대부분 카페에서 할인도 받아요',cut:n=>n,say:'카페에서 텀블러 쓰기'}
+    {k:'cup',item:'cup',t1:'카페에서 텀블러 쓰기',t2:'할인해 주는 카페도 많아요',cut:n=>n,say:'카페에서 텀블러 쓰기'}
   ];
   const TUMBLER_WON=300, MAXPICK=3;
   const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
@@ -275,7 +299,7 @@ footer{text-align:center;font-size:.875rem;color:var(--sub);padding:8px 16px 40p
       <span class="tx"><span class="nm" id="n_${it.k}">${it.name}</span><span class="hn">${it.hint}</span></span>
       <span class="stp" role="group" aria-labelledby="n_${it.k}">
         <button type="button" data-k="${it.k}" data-d="-1" aria-label="${it.name} 1개 줄이기">−</button>
-        <output id="o_${it.k}" aria-live="off"></output>
+        <span class="vb"><input type="number" inputmode="numeric" min="0" max="${it.max}" id="o_${it.k}" data-in="${it.k}" aria-label="${it.name} 일주일 개수"><small aria-hidden="true">개/주</small></span>
         <button type="button" data-k="${it.k}" data-d="1" aria-label="${it.name} 1개 늘리기">+</button>
       </span>`;
     box.appendChild(d);
@@ -285,6 +309,12 @@ footer{text-align:center;font-size:.875rem;color:var(--sub);padding:8px 16px 40p
     const it=itemOf(b.dataset.k); cnt[it.k]=Math.max(0,Math.min(it.max,cnt[it.k]+(+b.dataset.d)));
     render();
   });
+  box.addEventListener('input',e=>{
+    const k=e.target.dataset.in; if(!k) return; const it=itemOf(k); const v=parseInt(e.target.value,10);
+    if(isNaN(v)) return; cnt[k]=Math.max(0,Math.min(it.max,v)); render(true);
+  });
+  box.addEventListener('change',e=>{ if(e.target.dataset.in) render(); });
+  box.addEventListener('focusin',e=>{ if(e.target.dataset.in) setTimeout(()=>{ try{e.target.select()}catch(_){} },0); });
   $('btnAvg').addEventListener('click',()=>{ ITEMS.forEach(it=>cnt[it.k]=it.avg); render(); toast('한국인 평균으로 되돌렸어요'); });
 
   // 2단계 목록
@@ -296,56 +326,80 @@ footer{text-align:center;font-size:.875rem;color:var(--sub);padding:8px 16px 40p
   });
   sw.addEventListener('change',e=>{
     const k=e.target.value;
-    if(e.target.checked){ if(picked.length>=MAXPICK){ e.target.checked=false; toast(`최대 ${MAXPICK}개까지 고를 수 있어요`); return; } picked.push(k); }
+    if(e.target.checked){ if(picked.length>=MAXPICK){ e.target.checked=false; toast(`${MAXPICK}개까지 고를 수 있어요. 다른 것을 먼저 빼 주세요`); return; } picked.push(k); }
     else picked=picked.filter(x=>x!==k);
     render();
   });
 
   function cutOf(w){ return w.cut(cnt[w.item]); }
-  function render(){
+  const r1=v=>v<100?Math.round(v*10)/10:Math.round(v);
+  const gainOf=w=>r1(cutOf(w)*52*itemOf(w.item).g/1000);
+  const isAvg=()=>ITEMS.every(it=>cnt[it.k]===it.avg);
+  function sortSwaps(){ const order=[...SWAPS].sort((a,b)=>cutOf(b)*itemOf(b.item).g-cutOf(a)*itemOf(a.item).g); order.forEach(w=>sw.appendChild($('s_'+w.k).parentNode)); }
+  function render(typing){
     // 1단계
     ITEMS.forEach(it=>{
-      const o=$('o_'+it.k); o.innerHTML=`${cnt[it.k]}<small>개/주</small>`;
+      const o=$('o_'+it.k); if(!(typing && document.activeElement===o)) o.value=cnt[it.k];
       box.querySelector(`[data-k="${it.k}"][data-d="-1"]`).disabled=cnt[it.k]<=0;
       box.querySelector(`[data-k="${it.k}"][data-d="1"]`).disabled=cnt[it.k]>=it.max;
     });
-    const kg=kgOf(cnt), n=nOf(cnt);
+    const kg=r1(kgOf(cnt)), n=nOf(cnt);
     $('rKg').textContent=kgFmt(kg); $('rCnt').textContent=nFmt(n);
-    const diff=kg-AVG_KG;
-    $('rLine').textContent = kg<0.05 ? '일회용 플라스틱을 거의 안 쓰고 계세요. 멋져요!' : Math.abs(diff)<0.5 ? '한국 평균과 거의 같아요.' : diff>0 ? `한국 평균보다 ${kgFmt(diff)} 많아요. 쌀 한 포대(20kg)의 ${Math.round(kg/20*100)}%예요.` : `한국 평균보다 ${kgFmt(-diff)} 적어요. 쌀 한 포대(20kg)의 ${Math.round(kg/20*100)}%예요.`;
+    const avg=isAvg(); $('rNote').hidden=!avg;
+    const top=[...ITEMS].sort((a,b)=>cnt[b.k]*b.g-cnt[a.k]*a.g)[0], topKg=r1(cnt[top.k]*52*top.g/1000);
+    const diff=r1(kg-AVG_KG);
+    $('rLine').textContent = kg<0.05 ? '일회용 플라스틱을 거의 안 쓰고 계세요. 멋져요!'
+      : avg ? '한국 평균이에요. 주 단위로 반올림해서 19kg보다 조금 적게 나와요.'
+      : (Math.abs(diff)<0.5 ? '한국 평균과 거의 같아요. ' : diff>0 ? `한국 평균보다 ${kgFmt(diff)} 많아요. ` : `한국 평균보다 ${kgFmt(-diff)} 적어요. `) + `가장 큰 몫은 ${top.name}, 1년에 ${kgFmt(topKg)}이에요.`;
     const mx=Math.max(kg,AVG_KG,1);
     $('fMe').style.width=(kg/mx*100)+'%'; $('fAvg').style.width=(AVG_KG/mx*100)+'%'; $('bMe').textContent=kgFmt(kg);
+    $('mKg').textContent=kgFmt(kg);
 
     // 2단계
-    const order=[...SWAPS].sort((a,b)=>cutOf(b)*itemOf(b.item).g-cutOf(a)*itemOf(a.item).g);
-    order.forEach(w=>sw.appendChild($('s_'+w.k).parentNode));
-    picked=picked.filter(k=>{ const w=SWAPS.find(x=>x.k===k); return cutOf(w)>0; });
+    if(!sortSwaps.done){ sortSwaps(); sortSwaps.done=true; }
+    picked=picked.filter(k=>cutOf(SWAPS.find(x=>x.k===k))>0);
     SWAPS.forEach(w=>{
-      const c=cutOf(w), g=c*52*itemOf(w.item).g/1000, inp=$('s_'+w.k);
-      $('g_'+w.k).textContent = c>0 ? `−${kgFmt(g)}` : '해당 없음';
+      const c=cutOf(w), inp=$('s_'+w.k);
+      $('g_'+w.k).textContent = c>0 ? `−${kgFmt(gainOf(w))}` : '해당 없음';
       inp.disabled = c<=0; inp.checked = picked.includes(w.k);
       inp.setAttribute('aria-describedby','g_'+w.k);
     });
-    $('pickMsg').textContent = picked.length ? `${picked.length}개 골랐어요${picked.length<MAXPICK?` · ${MAXPICK-picked.length}개 더 고를 수 있어요`:''}` : '';
+    sw.classList.toggle('full',picked.length>=MAXPICK);
 
     const on=picked.length>0;
     $('planBox').hidden=!on;
     ['btnCard','btnShare'].forEach(id=>$(id).setAttribute('aria-disabled',String(!on)));
-    $('actHint').textContent = on ? '카드와 공유 문구에는 고른 습관과 줄이는 양만 들어가요.' : '습관을 1개 이상 고르면 카드를 만들 수 있어요.';
+    $('btnCard').textContent = on ? '약속 카드 이미지 저장' : '습관을 고르면 카드가 생겨요';
+    $('actHint').textContent = on ? '카드와 공유 문구에는 고른 습관과 줄이는 양만 들어가요.' : '위에서 바꿀 습관을 1개 이상 골라 주세요.';
+    let msg='';
     if(on){
       const p=plan();
       $('pKg').textContent=`−${kgFmt(p.cutKg)}`;
-      $('pLine').textContent = p.after<0.05 ? '1년에 버리는 일회용 플라스틱이 거의 0이 돼요.' : `일회용품 ${nFmt(p.cutN)} 덜 써요. ${kgFmt(kg)} → ${kgFmt(p.after)}, ${Math.round(p.cutKg/kg*100)}% 줄여요.`;
-      $('pList').innerHTML=''; p.ws.forEach(w=>{ const li=document.createElement('li'); li.textContent=w.say; $('pList').appendChild(li); });
+      $('pLine').textContent = `일회용품 ${nFmt(p.cutN)} 덜 써요. ${kgFmt(p.before)} → ${kgFmt(p.after)}, ${p.pct}% 줄여요.`;
+      $('pList').innerHTML=''; p.ws.forEach(w=>{ const li=document.createElement('li'); li.textContent=`${w.say} (−${kgFmt(gainOf(w))})`; $('pList').appendChild(li); });
       $('pMoney').textContent = p.money>0 ? `텀블러 할인으로 1년에 약 ${p.money.toLocaleString('ko-KR')}원도 아껴요(1잔 ${TUMBLER_WON}원 할인 기준).` : '';
-    }
+      const ton=Math.round(p.cutKg*517000/1000/100)*100;
+      $('pCrowd').textContent = ton>=100 ? `나 혼자면 ${kgFmt(p.cutKg)}이지만, 한국인 100명 중 1명(약 51만 명)만 따라 해도 1년에 약 ${ton.toLocaleString('ko-KR')}톤이 줄어요.` : '';
+      $('pCrowd').hidden = !(ton>=100);
+      msg=`${picked.length}개 골랐어요. 1년에 최대 ${kgFmt(p.cutKg)} 줄어요.${picked.length<MAXPICK?` ${MAXPICK-picked.length}개 더 고를 수 있어요.`:''}`;
+      $('mCut').hidden=false; $('mCutKg').textContent=`−${kgFmt(p.cutKg)}`;
+    } else { $('mCut').hidden=true; $('saved').hidden=true; }
+    $('pickMsg').textContent = msg;
     store.set('pl_cnt',JSON.stringify(cnt)); store.set('pl_pick',JSON.stringify(picked));
   }
   function plan(){
     const ws=picked.map(k=>SWAPS.find(w=>w.k===k));
     let cutKg=0, cutN=0, money=0;
-    ws.forEach(w=>{ const c=cutOf(w); cutN+=c*52; cutKg+=c*52*itemOf(w.item).g/1000; if(w.k==='cup') money+=c*52*TUMBLER_WON; });
-    return {ws,cutKg,cutN,money,after:Math.max(0,kgOf(cnt)-cutKg)};
+    ws.forEach(w=>{ const c=cutOf(w); cutN+=c*52; cutKg+=gainOf(w); if(w.k==='cup') money+=c*52*TUMBLER_WON; });
+    cutKg=r1(cutKg); const before=r1(kgOf(cnt)), after=Math.max(0,r1(before-cutKg));
+    return {ws,cutKg,cutN,money,before,after,pct:before>0?Math.round(cutKg/before*100):0};
+  }
+
+  // 위에 붙는 요약
+  if('IntersectionObserver' in window){
+    const mini=$('mini'); let resOut=false, inApp=true;
+    new IntersectionObserver(es=>{ es.forEach(e=>{ resOut=!e.isIntersecting && e.boundingClientRect.top<0; }); mini.classList.toggle('on',resOut&&inApp); }).observe(document.querySelector('.res'));
+    const vis=new Set(); const io=new IntersectionObserver(es=>{ es.forEach(e=>{ e.isIntersecting?vis.add(e.target):vis.delete(e.target); }); inApp=vis.size>0; mini.classList.toggle('on',resOut&&inApp); }); io.observe($('items')); io.observe($('plan'));
   }
 
   // 4주 체크
@@ -360,33 +414,39 @@ footer{text-align:center;font-size:.875rem;color:var(--sub);padding:8px 16px 40p
 
   // 약속 카드
   function drawCard(){
-    const p=plan(), kg=kgOf(cnt), c=$('cv'), x=c.getContext('2d'), W=1080, H=1920, M=96;
+    const p=plan(), c=$('cv'), x=c.getContext('2d'), W=1080, H=1920, M=96;
     const FN='"IBM Plex Sans KR","Apple SD Gothic Neo","Noto Sans KR",sans-serif';
     const fit=(t,w,fs,min)=>{ do{ x.font=`${w} ${fs}px ${FN}`; fs-=4; }while(x.measureText(t).width>W-2*M && fs>min); };
     x.fillStyle='#0c3b4a'; x.fillRect(0,0,W,H);
-    x.fillStyle='#7dd3fc'; x.font=`700 48px ${FN}`; x.fillText('내 플라스틱 1년 치 · 나의 약속',M,220);
-    x.fillStyle='rgba(255,255,255,.85)'; x.font=`500 46px ${FN}`; x.fillText('지금 나는 1년에',M,360);
-    x.fillStyle='#fff'; fit(`${kgFmt(kg)} · ${nFmt(nOf(cnt))}`,700,96,50); x.fillText(`${kgFmt(kg)} · ${nFmt(nOf(cnt))}`,M,470);
-    x.fillStyle='rgba(255,255,255,.25)'; x.fillRect(M,540,W-2*M,2);
-    x.fillStyle='rgba(255,255,255,.85)'; x.font=`500 46px ${FN}`; x.fillText('이렇게 바꿀게요',M,640);
-    x.fillStyle='#fff'; p.ws.forEach((w,i)=>{ const t=`${i+1}. ${w.say}`; fit(t,700,64,40); x.fillText(t,M,750+i*100); });
-    const y0=750+p.ws.length*100+80;
+    x.fillStyle='#7dd3fc'; x.font=`700 48px ${FN}`; x.fillText('내 플라스틱 1년 치 · 나의 약속',M,200);
+    x.fillStyle='rgba(255,255,255,.85)'; x.font=`500 46px ${FN}`; x.fillText('지금 나는 1년에 일회용 플라스틱',M,330);
+    x.fillStyle='#fff'; const t0=`${kgFmt(p.before)} · ${nFmt(nOf(cnt))}`; fit(t0,700,96,50); x.fillText(t0,M,440);
+    x.fillStyle='rgba(255,255,255,.25)'; x.fillRect(M,510,W-2*M,2);
+    x.fillStyle='rgba(255,255,255,.85)'; x.font=`500 46px ${FN}`; x.fillText('이렇게 바꿀게요',M,610);
+    x.fillStyle='#fff'; p.ws.forEach((w,i)=>{ const t=`${i+1}. ${w.say}`; fit(t,700,64,40); x.fillText(t,M,720+i*100); });
+    const y0=720+p.ws.length*100+70;
     x.fillStyle='rgba(255,255,255,.85)'; x.font=`500 46px ${FN}`; x.fillText('그러면 1년에',M,y0);
-    const big=`−${kgFmt(p.cutKg)}`; fit(big,700,170,60); x.fillStyle='#7dd3fc'; x.fillText(big,M,y0+180);
-    x.fillStyle='#fff'; x.font=`700 52px ${FN}`; x.fillText(`일회용품 ${nFmt(p.cutN)} 덜 써요`,M,y0+270);
-    const d=new Date(); x.fillStyle='rgba(255,255,255,.85)'; x.font=`500 40px ${FN}`; x.fillText(`${d.getFullYear()}. ${d.getMonth()+1}. ${d.getDate()}. 약속한 날`,M,1700);
-    x.fillStyle='#7dd3fc'; x.font=`700 40px ${FN}`; x.fillText('선봄 AI 박람회 출품작 \'내 플라스틱 1년 치\'',M,1790);
+    const big=`−${kgFmt(p.cutKg)}`; fit(big,700,170,60); x.fillStyle='#7dd3fc'; x.fillText(big,M,y0+175);
+    x.fillStyle='#fff'; x.font=`700 52px ${FN}`; x.fillText(`일회용품 ${nFmt(p.cutN)} 덜 써요`,M,y0+265);
+    // 전후 막대
+    const by=y0+340, bw=W-2*M, mx=Math.max(p.before,0.1);
+    const bar=(lab,v,y,col)=>{ x.fillStyle='rgba(255,255,255,.85)'; x.font=`500 38px ${FN}`; x.fillText(lab,M,y); x.fillStyle='rgba(255,255,255,.14)'; x.fillRect(M,y+18,bw,34); x.fillStyle=col; x.fillRect(M,y+18,Math.max(6,bw*v/mx),34); x.fillStyle='#fff'; x.font=`700 38px ${FN}`; const t=kgFmt(v); x.fillText(t,W-M-x.measureText(t).width,y); };
+    bar('지금',p.before,by,'rgba(255,255,255,.6)'); bar('약속을 지키면',p.after,by+110,'#86efac');
+    const d=new Date(); x.fillStyle='rgba(255,255,255,.85)'; x.font=`500 40px ${FN}`; x.fillText(`${d.getFullYear()}. ${d.getMonth()+1}. ${d.getDate()}. 약속한 날`,M,1660);
+    x.fillStyle='#7dd3fc'; x.font=`700 40px ${FN}`; x.fillText('너는 몇 kg일까? 30초면 알 수 있어',M,1745);
+    x.fillStyle='rgba(255,255,255,.85)'; const u=location.host+location.pathname.replace(/index\.html$/,''); fit(u,500,36,24); x.fillText(u,M,1805);
+    x.fillStyle='rgba(255,255,255,.6)'; x.font=`500 32px ${FN}`; x.fillText('선봄 AI 박람회 출품작',M,1860);
   }
   function download(name,blob){ const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=name; document.body.appendChild(a); a.click(); setTimeout(()=>{URL.revokeObjectURL(a.href); a.remove();},1500); }
   $('btnCard').addEventListener('click',()=>{
     if(off('btnCard')){ toast('바꿀 습관을 먼저 1개 이상 골라 주세요'); $('h2s').scrollIntoView({block:'start'}); return; }
-    drawCard(); $('cv').toBlob(b=>{ download('plastic-promise.png',b); toast('약속 카드를 저장했어요. 배경화면이나 스토리에 올려 보세요'); });
+    drawCard(); $('cv').toBlob(b=>{ download('plastic-promise.png',b); toast('약속 카드를 저장했어요. 사진첩이나 다운로드 폴더를 확인해 주세요'); $('saved').hidden=false; $('saved').scrollIntoView({block:'nearest',behavior:'smooth'}); });
   });
   function copyFallback(t){ const prev=document.activeElement, ta=document.createElement('textarea'); ta.value=t; ta.setAttribute('readonly',''); ta.style.position='fixed'; ta.style.top='0'; ta.style.opacity='0'; document.body.appendChild(ta); ta.select(); let ok=false; try{ ok=document.execCommand('copy'); }catch(e){} ta.remove(); if(prev) prev.focus({preventScroll:true}); return ok; }
   $('btnShare').addEventListener('click',async()=>{
     if(off('btnShare')){ toast('바꿀 습관을 먼저 1개 이상 골라 주세요'); return; }
     const p=plan();
-    const text=`나는 1년에 일회용 플라스틱 ${kgFmt(kgOf(cnt))}을 쓰더라. ${p.ws.map(w=>w.say).join(', ')}로 1년에 ${kgFmt(p.cutKg)} 줄이기로 했어. 너는 몇 kg인지 30초면 나와 👇`;
+    const text=`나는 1년에 일회용 플라스틱 ${kgFmt(p.before)}을 쓰더라. ${p.ws.map(w=>w.say).join(', ')}로 1년에 최대 ${kgFmt(p.cutKg)} 줄이기로 했어. 너는 몇 kg일까? 30초면 알 수 있어 👇`;
     const tail='\n\n(선봄 AI 박람회 출품작 · 응원 투표: seonbom.com/expo)';
     if(navigator.share){ try{ await navigator.share({title:'내 플라스틱 1년 치',text:text+tail,url:URLS}); return; }catch(e){ if(e&&e.name==='AbortError') return; } }
     let ok=false; try{ await navigator.clipboard.writeText(text+'\n'+URLS+tail); ok=true; }catch(e){ ok=copyFallback(text+'\n'+URLS+tail); }
