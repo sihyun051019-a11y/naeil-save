@@ -19,7 +19,7 @@
    waive 38iii: '몇 kg' is the one accented phrase, once, in the hero
    waive 24b: 2px steps inside small controls, 6px label gaps, kept for Korean line metrics */
 :root{
-  --paper:#f7f5ef; --paper-2:#efece4; --ink:#16171d; --ink-2:#33343b; --muted:#625e56; --rule:#d9d5cb; --rule-2:#8f8a7f;
+  --paper:#f7f5ef; --paper-2:#efece4; --ink:#16171d; --ink-2:#33343b; --muted:#625e56; --rule:#d9d5cb; --rule-2:#77736a;
   --accent:#1b7343; --accent-ink:#fbfaf6; --focus:#1b7343; --good-soft:#e5eee6;
   --band:#16171d; --band-ink:#f7f5ef; --band-sub:#c9c6bd; --band-accent:#86dca8; --band-rule:#3a3b42;
   --scrim:#16171d; --scrim-ink:#f7f5ef;
@@ -31,14 +31,14 @@
   color-scheme:light;
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --paper:#121310; --paper-2:#1b1c18; --ink:#eeebe3; --ink-2:#d2cfc6; --muted:#a39f95; --rule:#2f302b; --rule-2:#6b6961;
+  --paper:#121310; --paper-2:#1b1c18; --ink:#eeebe3; --ink-2:#d2cfc6; --muted:#a39f95; --rule:#2f302b; --rule-2:#7d7b72;
   --accent:#74d39b; --accent-ink:#0c1a11; --focus:#74d39b; --good-soft:#18261c;
   --band:#22231f; --band-ink:#eeebe3; --band-sub:#b9b6ad; --band-accent:#86dca8; --band-rule:#3a3b36;
   --scrim:#eeebe3; --scrim-ink:#121310;
   --hairline-plate:#22231f; --hairline-hi:#86dca8; --hairline-edge:#bdbab2; --hairline-mid:#75766e; --hairline-lo:#55564f;
   color-scheme:dark}}
 :root[data-theme="dark"]{
-  --paper:#121310; --paper-2:#1b1c18; --ink:#eeebe3; --ink-2:#d2cfc6; --muted:#a39f95; --rule:#2f302b; --rule-2:#6b6961;
+  --paper:#121310; --paper-2:#1b1c18; --ink:#eeebe3; --ink-2:#d2cfc6; --muted:#a39f95; --rule:#2f302b; --rule-2:#7d7b72;
   --accent:#74d39b; --accent-ink:#0c1a11; --focus:#74d39b; --good-soft:#18261c;
   --band:#22231f; --band-ink:#eeebe3; --band-sub:#b9b6ad; --band-accent:#86dca8; --band-rule:#3a3b36;
   --scrim:#eeebe3; --scrim-ink:#121310;
@@ -1241,7 +1241,7 @@ function mount({ stage, svg, read }, value) {
     ['btnCard','btnShare'].forEach(id=>$(id).setAttribute('aria-disabled',String(!on)));
     $('btnCard').textContent = on ? '약속 카드 이미지 저장' : '습관을 고르면 카드가 생겨요';
     const none=SWAPS.every(w=>cutOf(w)<=0);
-    $('actHint').textContent = on ? '카드와 공유 문구에는 고른 습관과 줄이는 양만 들어가요.' : none ? '1단계에서 1개 이상 쓰는 품목이 있어야 습관을 고를 수 있어요.' : '위에서 바꿀 습관을 1개 이상 골라 주세요.';
+    $('actHint').textContent = on ? '카드와 공유 문구에는 고른 습관과 줄이는 양만 들어가요.' : none ? '줄일 일회용품이 없어서 고를 습관이 없어요. 이미 잘하고 계세요. 친구에게 이 앱을 보내 보세요.' : '위에서 바꿀 습관을 1개 이상 골라 주세요.';
     let msg='';
     if(on){
       const p=plan();
