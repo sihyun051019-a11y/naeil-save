@@ -137,7 +137,10 @@ details.more .fields{padding:2px 0 6px}
 .act.main{grid-column:1/-1;background:var(--brand);color:var(--on-brand)}
 .act[aria-disabled="true"]{background:var(--field);border-color:var(--line);color:var(--sub);cursor:not-allowed}
 .priv{margin:10px 0 0;font-size:.8125rem;color:var(--sub);text-align:center}
-.vline{display:flex;align-items:center;justify-content:center;gap:6px;min-height:48px;margin:10px 0 0;border-radius:14px;background:var(--brand-soft);color:var(--brand-ink);font-weight:700;font-size:.9375rem;text-decoration:none}
+.vline{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;margin:4px 0 0;font-size:.875rem;color:var(--sub);text-align:center}
+.vline a{display:inline-flex;align-items:center;min-height:44px;font-weight:700}
+[hidden]{display:none!important}
+.in select{min-height:44px}
 .peek{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--band);color:#fff;padding:8px 16px calc(8px + env(safe-area-inset-bottom));box-shadow:0 -6px 18px rgba(0,0,0,.18);transition:transform .25s}
 .peek .in2{max-width:560px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:10px}
 .peek p{margin:0;font-size:.9375rem;line-height:1.35}
@@ -152,7 +155,8 @@ details.more .fields{padding:2px 0 6px}
 .why .n small{display:block;font-size:.75rem;font-weight:500;color:var(--sub)}
 .why p{margin:0;font-size:.9375rem}
 .why p b{display:block}
-.src{margin:14px 0 0;font-size:.75rem;color:var(--sub)}
+.cite{color:var(--sub);font-size:.8125rem}
+.src{margin:14px 0 0;font-size:.875rem;color:var(--sub)}
 .src summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:700}
 .src ol{margin:0;padding-left:1.2em}
 
@@ -180,7 +184,7 @@ html{scroll-behavior:smooth}
       <button type="button" class="fontbtn" id="btnFont" aria-pressed="false"><span class="g" aria-hidden="true">가</span>글자 크게</button>
     </div>
     <h1>오늘은 그대로 쓰고,<br><em>월급 오를 때만</em> 더 모으세요</h1>
-    <p class="lead">오른 돈의 일부만 저축하니 <b>지금 생활비는 그대로</b>예요. 노벨경제학상 탈러 교수의 방법이에요.</p>
+    <p class="lead">오른 돈의 30%만 저축해도 월급 230만 원이면 <b>10년 뒤 +949만 원</b>. 지금 생활비는 그대로예요.</p>
   </div>
 </header>
 
@@ -263,20 +267,20 @@ html{scroll-behavior:smooth}
     </div>
     <div class="acts">
       <button type="button" class="act main" id="btnShare" aria-describedby="actHint"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>내 결과 공유하기</button>
-      <button type="button" class="act" id="btnCard">인스타용 이미지 저장</button>
+      <button type="button" class="act" id="btnCard">이미지로 저장</button>
       <button type="button" class="act" id="btnIcs">달력에 알림 넣기</button>
     </div>
     <p class="priv" id="actHint">공유에는 월급 숫자가 들어가지 않아요. 알림은 휴대폰 달력에 넣는 파일로 받아요.</p>
-    <a class="vline" href="https://seonbom.com/expo" target="_blank" rel="noopener">재밌었다면 박람회에서 한 표 주기 ↗<span class="sr-only">(새 창)</span></a>
+    <p class="vline">이 계산기는 선봄 AI 박람회 출품작이에요.&nbsp;<a href="https://seonbom.com/expo" target="_blank" rel="noopener">투표 페이지<span class="sr-only">(새 창)</span></a></p>
   </div>
 </section>
 
 <section class="card" aria-labelledby="h-why">
   <h2 id="h-why">왜 이 방법일까요?</h2>
   <ul class="why">
-    <li><span class="n">13.6%<small>저축률</small></span><p><b>실제 회사에서 효과가 확인됐어요</b>탈러(노벨경제학상)와 베나치 교수가 미국 한 회사에서 실험했어요. 이 방법을 고른 직원들의 저축률이 40개월 만에 3.5%에서 13.6%로 올랐어요.</p></li>
+    <li><span class="n">13.6%<small>저축률</small></span><p><b>실제 회사에서 효과가 확인됐어요</b>탈러(노벨경제학상)와 베나치 교수가 미국 한 회사에서 실험했어요. 이 방법을 고른 직원들의 저축률이 40개월 만에 3.5%에서 13.6%로 올랐어요. <small class="cite">(Journal of Political Economy, 2004)</small></p></li>
     <li><span class="n">80%<small>끝까지 유지</small></span><p><b>참는 대신 미리 정해 둬요</b>오늘 쓰는 돈을 줄이는 건 어렵지만, 아직 받지 않은 인상분을 나누는 건 덜 힘들어요. 이 방법을 고른 사람의 80%가 네 번째 인상까지 계속했어요.</p></li>
-    <li><span class="n">2025년<small>미국 기본 적용</small></span><p><b>한국에선 아직 낯선 방법이에요</b>미국은 2025년부터 새 퇴직연금에 저축이 자동으로 늘어나는 기능을 기본으로 넣었어요. 한국에선 월급 인상에 맞춰 저축을 늘려 주는 기본 기능을 찾기 어려워요.</p></li>
+    <li><span class="n">2025년<small>미국 새 퇴직연금</small></span><p><b>한국에선 아직 낯선 방법이에요</b>미국은 2025년부터 새로 만드는 퇴직연금에 저축이 자동으로 늘어나는 기능을 기본으로 넣었어요. 제가 찾아본 범위에선 한국 은행·퇴직연금에 월급 인상과 저축을 묶는 기본 기능이 없었어요.</p></li>
   </ul>
   <details class="src">
     <summary>출처와 계산 방법</summary>
@@ -320,7 +324,7 @@ html{scroll-behavior:smooth}
     if(!eok && !r) return '0원';
     return (eok?eok.toLocaleString('ko-KR')+'억'+(r?' ':''):'')+(r?r.toLocaleString('ko-KR')+'만':'')+'\u00a0원';
   }
-  const man = v => Math.round(v).toLocaleString('ko-KR')+'만';
+  const man = v => (v<9.95 && Math.abs(v-Math.round(v))>=0.05 ? (Math.round(v*10)/10).toLocaleString('ko-KR') : Math.round(v).toLocaleString('ko-KR'))+'만';
   function monthLabel(i){ const d=new Date(now.getFullYear(), now.getMonth()+i, 1); return `${d.getFullYear()}년 ${d.getMonth()+1}월`; }
 
   function read(k){
@@ -338,7 +342,7 @@ html{scroll-behavior:smooth}
   function simulate(p){
     const r=Math.pow(1+p.ret/100,1/12)-1, g=p.raise/100, sh=p.share/100, cap=CAP/100, fi=p.infl/100;
     let pay=p.pay, saveS=p.save, saveB=p.save, payB=p.pay, balS=0, balB=0, conS=0, conB=0, nr=0;
-    let m=now.getMonth()+1, minReal=pay-saveS, capHit=0;
+    let m=now.getMonth()+1, spend0=p.pay-p.save, minGap=0, capHit=0;
     const raises=[];
     for(let i=1;i<=p.years*12;i++){
       m=m%12+1;
@@ -353,12 +357,12 @@ html{scroll-behavior:smooth}
         saveS=target; pay=np;
       }
       const d=Math.pow(1+fi,i/12);
-      const real=(pay-saveS)/d; if(real<minReal) minReal=real;
+      if(m===p.month && g>0){ const gap=(pay-saveS)/d - Math.min(spend0,(payB-saveB)/d); if(gap<minGap) minGap=gap; }
       balS=balS*(1+r)+saveS; balB=balB*(1+r)+saveB;
       conS+=saveS/d; conB+=saveB/d;
     }
     const D=Math.pow(1+fi,p.years);
-    return {balS:balS/D, balB:balB/D, conS, conB, raises, minReal, endPay:pay, endSave:saveS, capHit, endSaveB:saveB, D};
+    return {balS:balS/D, balB:balB/D, conS, conB, raises, minReal:spend0+minGap, endPay:pay, endSave:saveS, capHit, endSaveB:saveB, D};
   }
 
   function params(){
@@ -386,7 +390,7 @@ html{scroll-behavior:smooth}
     $('share').setAttribute('aria-valuetext', `${sv}%, 월급이 10만 원 오르면 ${sv/10}만 원 저축`);
     $('shareEx').textContent = sv>=100 ? '예: 월급이 10만 원 오르면 10만 원 모두 저축해요. 생활비는 오늘 그대로 멈춰요.' : `예: 월급이 10만 원 오르면 ${sv/10}만 원은 저축, ${(100-sv)/10}만 원은 생활비로 써요.`;
     if(bad){
-      if(soft){ clearTimeout(debT); debT=setTimeout(()=>render(false),900); $('res').classList.add('stale'); $('rbody').inert=true; $('staleMsg').textContent='입력값을 고치는 중이에요.'; peekSet(null); return; }
+      if(soft){ clearTimeout(debT); debT=setTimeout(()=>render(false),600); $('res').classList.add('stale'); $('rbody').inert=true; $('staleMsg').textContent='입력값을 확인하는 중이에요.'; setDisabled(['btnIcs','btnCard','btnShare'],true); peekSet(null); return; }
       showErrs(errs); last=null;
       $('res').classList.add('stale'); $('rbody').inert=true;
       $('staleMsg').textContent = `${F[bad].name} 칸을 확인해 주세요. 고치면 바로 다시 계산돼요.`;
@@ -398,8 +402,9 @@ html{scroll-behavior:smooth}
     const s=simulate(p), diff=s.balS-s.balB, spend0=p.pay-p.save;
     last={p,s,diff};
     const base0 = p.save<0.5, bl = base0 ? '아무것도 안 할 때보다' : '지금처럼 모을 때보다';
-    $('rhead').textContent = `${years}년 뒤, ${bl}`;
-    $('bBl').textContent = base0 ? '지금처럼(저축 0원)' : '지금처럼 모으면';
+    const rate0=Math.round(p.save/p.pay*100), exB=document.querySelector('.ex [aria-checked="true"]');
+    $('rhead').textContent = `${exB?exB.textContent+' 예시로, ':''}${years}년 뒤 ${base0?'아무것도 안 할 때보다':`지금 저축률(${rate0}%) 그대로일 때보다`}`;
+    $('bBl').textContent = base0 ? '지금처럼(저축 0원)' : `지금 저축률 ${rate0}% 그대로`;
     $('rnum').textContent = diff>=1 ? `+${won(diff)}` : '차이 없음';
     $('rnum').classList.toggle('zero', diff<1);
     const realOk = s.minReal >= spend0-0.5;
@@ -410,17 +415,17 @@ html{scroll-behavior:smooth}
     $('bB').textContent=won(s.balB); $('bS').textContent=won(s.balS);
     $('fB').style.width=(s.balB/mx*100)+'%'; $('fS0').style.width=(Math.min(s.balB,s.balS)/mx*100)+'%'; $('fS1').style.width=(Math.max(0,s.balS-s.balB)/mx*100)+'%';
     const ex=s.conS-s.conB, gr=diff-ex;
-    $('rsub').textContent = diff>=1 ? `이 중 ${won(ex)}은 내가 더 넣은 돈${gr>=1?`, ${won(gr)}은 이자`:''}예요.` : '';
+    $('rsub').textContent = diff>=1 ? `내가 더 넣은 돈 ${won(ex)}${gr>=1?` + 물가를 뺀 이자 ${won(gr)}`:''}` : '';
 
     // 경고와 제안
     warnAct=null; let wt='', wb='';
     const rate=p.save/p.pay*100;
-    if(diff<1 && rate>=CAP){ wt=`지금 저축률이 ${rate.toFixed(0)}%로 이미 높아서, 더 늘릴 몫이 없어요. 이미 잘 모으고 계세요!`; }
+    if(diff<1 && rate>=CAP){ wt=`이 계산은 저축률을 월급의 ${CAP}%까지만 늘려요. 지금 저축률이 ${rate.toFixed(0)}%라 이미 그 이상이에요. 지금처럼만 유지해도 충분히 잘 모으고 계세요!`; }
     else if(diff<1){ const ns=Math.min(100,Math.ceil((rate+10)/5)*5); wt=`지금 저축률(${rate.toFixed(0)}%)이 저축할 몫(${p.share}%)보다 높아서 차이가 없어요.`; wb=`저축할 몫 ${ns}%로 올려 보기`; warnAct=()=>{ $('share').value=ns; render(); }; }
     else if(!realOk){
       let fix=0; for(let t=p.share-5;t>=10;t-=5){ const q=simulate(Object.assign({},p,{share:t})); if(q.minReal>=spend0-0.5 && q.balS-q.balB>=1){ fix=t; break; } }
       wt = p.raise<=p.infl ? `인상률(${p.raise}%)이 물가(${p.infl}%)보다 높지 않아서, 물가를 빼면 생활비가 줄어요. 저축할 몫을 낮추면 덜 줄어요.` : `저축할 몫이 커서 물가를 빼면 생활비가 최대 월 ${man(spend0-s.minReal)} 원 줄어드는 해가 있어요.`;
-      if(fix){ wb=`저축할 몫 ${fix}%로 낮추기 (생활비 안 줄어요)`; warnAct=()=>{ $('share').value=fix; render(); toast(`저축할 몫을 ${fix}%로 바꿨어요`); }; }
+      if(fix){ wb=`저축할 몫 ${fix}%로 낮추기 (${p.raise<=p.infl?'이 방법 때문에 더 줄진 않아요':'생활비 안 줄어요'})`; warnAct=()=>{ $('share').value=fix; render(); toast(`저축할 몫을 ${fix}%로 바꿨어요`); }; }
     }
     $('warnT').textContent=wt; $('warnBtn').textContent=wb; $('warnBtn').hidden=!wb; $('warn').hidden=!wt;
 
@@ -432,8 +437,9 @@ html{scroll-behavior:smooth}
       $('todo').hidden=false;
     } else $('todo').hidden=true;
     const s4 = simulate(Object.assign({},p,{stop:4})), d4=s4.balS-s4.balB;
-    $('bX').textContent = diff>=1&&years>4&&d4>=1 ? `처음 4번만 해 보고 멈춰도 +${won(d4)}` : '';
-    $('assume').textContent = `계산 기준: 매년 ${p.month}월 월급 ${p.raise}% 인상 · 예적금 이자 ${p.ret}% · 물가 ${p.infl}%를 뺀 오늘 돈 가치`;
+    const d30 = years<30 ? (()=>{ const q=simulate(Object.assign({},p,{years:30})); return q.balS-q.balB; })() : 0;
+    $('bX').textContent = diff>=1 ? [d30>=1?`30년 뒤엔 +${won(d30)}`:'', years>4&&d4>=1?`처음 4번만 해도 +${won(d4)}`:''].filter(Boolean).join(' · ') : '';
+    $('assume').textContent = `예상치예요. 매년 ${p.month}월 월급 ${p.raise}% 인상, 예적금 이자 ${p.ret}%(물가 ${p.infl}%를 빼면 ${Math.round((p.ret-p.infl)*10)/10}%)로 계산한 오늘 돈 가치예요.`;
     peekSet(diff>=1 ? `${years}년 뒤 <b>+${won(diff)}</b> 더 모여요` : `${years}년 뒤 차이 없음 · 안내 보기`);
 
     const off = diff<1; setDisabled(['btnIcs','btnCard','btnShare'],off);
@@ -513,7 +519,7 @@ html{scroll-behavior:smooth}
     x.fillStyle='#fff'; x.font=`500 42px ${FN}`;
     if(nx){ const t=`첫 할 일: ${monthLabel(nx.i)}, 자동이체 +${man(nx.after-nx.before)} 원`; fit(t,500,42,28); x.fillText(t,M,1440); }
     const d=new Date(); x.font=`500 42px ${FN}`; x.fillStyle='#fff';
-    x.fillText(`${d.getFullYear()}. ${d.getMonth()+1}. ${d.getDate()}. 약속함`,M,1530);
+    x.fillText(`${d.getFullYear()}. ${d.getMonth()+1}. ${d.getDate()}. 약속한 날`,M,1530);
     x.fillStyle='rgba(255,255,255,.8)'; x.font=`500 34px ${FN}`; x.fillText('노벨경제학상 탈러 교수의 저축법 · 물가를 뺀 오늘 돈 가치',M,1620);
     x.fillStyle='#5eead4'; x.font=`700 40px ${FN}`; x.fillText('선봄 AI 박람회 출품작 \'내일 더 저축\'',M,1760);
   }
@@ -538,7 +544,7 @@ html{scroll-behavior:smooth}
   $('btnFont').addEventListener('click',()=>{ const on=!document.documentElement.classList.contains('big'); document.documentElement.classList.toggle('big',on); $('btnFont').setAttribute('aria-pressed',String(on)); try{ localStorage.setItem('naeilBig',on?'1':''); }catch(e){} });
   try{ if(localStorage.getItem('naeilBig')){ document.documentElement.classList.add('big'); $('btnFont').setAttribute('aria-pressed','true'); } }catch(e){}
 
-  if('IntersectionObserver' in window){ new IntersectionObserver(es=>{ es.forEach(e=>{ resVis = e.isIntersecting || e.boundingClientRect.top < 0; }); peekUpd(); },{threshold:0}).observe($('rnum')); }
+  if('IntersectionObserver' in window){ new IntersectionObserver(es=>{ es.forEach(e=>{ if(e.isIntersecting || e.boundingClientRect.top < 0) resVis = true; }); peekUpd(); },{threshold:0}).observe($('rnum')); }
   $('peekA').addEventListener('click',e=>{ e.preventDefault(); $('rnum').scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'}); });
   $('btnCond').addEventListener('click',()=>{ const d=$('more'); d.open=true; $('raise').focus({preventScroll:true}); d.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'}); });
   render();
