@@ -189,7 +189,7 @@ footer{text-align:center;font-size:.875rem;color:var(--muted);padding:16px 16px 
 .mini b{color:var(--band-accent);font-weight:600;font-variant-numeric:tabular-nums}
 .mini .mv{color:var(--band-ink);font-weight:500;display:inline-flex;align-items:center;min-height:44px;margin:-10px 0;padding:0 8px;text-decoration:underline;text-underline-offset:3px}
 .mini{align-items:center}
-.toast{position:fixed;left:50%;top:calc(60px + env(safe-area-inset-top));transform:translate(-50%,-260%);max-width:calc(100% - 32px);width:max-content;background:var(--scrim);color:var(--scrim-ink);padding:12px 16px;font-size:.9375rem;z-index:40;transition:transform .25s var(--ease)}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translate(-50%,260%);max-width:calc(100% - 32px);width:max-content;background:var(--scrim);color:var(--scrim-ink);padding:12px 16px;font-size:.9375rem;z-index:40;transition:transform .25s var(--ease)}
 .toast:not(.on){visibility:hidden;transition:transform .25s var(--ease),visibility 0s .25s}
 .toast.on{transform:translate(-50%,0)}
 @media (max-width:360px){h1{font-size:2.125rem}.res .rn{font-size:2.75rem}}
@@ -205,7 +205,7 @@ footer{text-align:center;font-size:.875rem;color:var(--muted);padding:16px 16px 
     </div>
     <div class="hero">
     <h1>내가 1년에 쓰는 일회용 플라스틱, <em>몇 kg</em>일까요?</h1>
-    <p class="lead">한국인 평균은 <b>약 19kg</b>이에요. 내 숫자를 넣고, 줄이기 약속 카드까지 1분이면 만들어요.</p>
+    <p class="lead">한국인 평균은 <b>약 19kg</b>이에요. 내 숫자 넣기는 30초, 줄이기 약속 카드까지 1분이면 돼요.</p>
     <ul class="gets" aria-label="이 앱에서 받는 것"><li>내 1년 kg</li><li>줄일 수 있는 양</li><li>약속 카드 이미지</li></ul>
     </div>
 </header>
@@ -241,7 +241,7 @@ footer{text-align:center;font-size:.875rem;color:var(--muted);padding:16px 16px 
   <p class="pick" id="pickMsg" aria-live="polite"></p>
 
   <div class="plan" id="planBox" hidden>
-    <p class="ph">약속을 지키면 1년에 최대</p>
+    <p class="ph">약속을 모두 지키면 1년에</p>
     <p class="pn" id="pKg">-</p>
     <p class="pl" id="pLine"></p>
     <p class="as" id="pHalf">고른 품목을 모두 바꿨을 때 기준이에요.</p>
@@ -268,7 +268,7 @@ footer{text-align:center;font-size:.875rem;color:var(--muted);padding:16px 16px 
   <ul class="why" style="margin-top:12px">
     <li><span class="n">1,312개<small>1인당 1년</small></span><p><b>한국은 일회용품을 많이 써요</b>2020년 기준 1인당 비닐봉투 533개, 배달 용기 568개, 생수병 109개, 플라스틱 컵 102개를 썼어요. 모두 1,312개예요(그린피스·충남대 조사).</p></li>
     <li><span class="n">네덜란드<small>해외 사례</small></span><p><b>내 플라스틱을 직접 세는 앱</b>네덜란드 플라스틱 수프 재단의 'My Little Plastic Footprint'는 내 사용량을 보고 하나씩 줄이게 돕는 앱이에요. 한국에도 그린피스의 '플콕조사'처럼 사용량을 기록하는 시민 조사는 있지만, 30초 계산에서 약속 카드까지 이어지는 서비스는 찾지 못해 한국 품목과 숫자로 만들었어요.</p></li>
-    <li><span class="n">약속<small>행동 연구</small></span><p><b>약속과 작은 비용이 행동을 바꿔요</b>해외 사례로, 미국 호텔 실험에서 호텔의 환경 프로그램에 참여하겠다고 약속한 손님이 실제로 더 많이 다시 썼어요. 작은 계기도 힘이 커서, 미국 워싱턴 DC 근교에서는 봉투값 5센트만 받아도 봉투 사용이 크게 줄었어요.</p></li>
+    <li><span class="n">약속<small>행동 연구</small></span><p><b>약속과 작은 비용이 행동을 바꿔요</b>해외 사례로, 미국 호텔 실험에서 호텔의 환경 프로그램에 참여하겠다고 약속한 손님이 실제로 더 많이 다시 썼어요. 작은 계기도 힘이 커서, 미국 워싱턴 DC 근교에서는 봉투값 5센트만 받아도 봉투 사용이 크게 줄었어요. 같은 5센트라도 할인으로 돌려줄 때는 효과가 작았어요. 그래서 이 앱은 텀블러 할인보다 약속을 앞에 뒀어요.</p></li>
   </ul>
   <details class="src">
     <summary>출처와 계산 방법</summary>
@@ -1179,7 +1179,8 @@ function mount({ stage, svg, read }, value) {
   });
   box.addEventListener('change',e=>{ const k=e.target.dataset.in; if(!k) return; const it=itemOf(k), raw=String(e.target.value).trim(), n=Number(raw);
     if(raw===''||isNaN(n)) toast(`비어 있어서 ${cnt[k]}개로 두었어요`); else if(n>it.max){ cnt[k]=it.max; toast(`한 주에 최대 ${it.max}개까지 넣을 수 있어요`); } else if(n<0||n!==Math.round(n)){ cnt[k]=Math.max(0,Math.round(n)); toast('개수는 0 이상의 정수로 계산돼요'); }
-    needSort=true; render(); });
+    render(); });
+  box.addEventListener('focusin',e=>{ if(e.target.dataset.in){ try{ e.target.select(); }catch(_){} } });
   box.addEventListener('focusin',e=>{ if(e.target.dataset.in) setTimeout(()=>{ try{e.target.select()}catch(_){} },0); });
   $('btnAvg').addEventListener('click',()=>{ needSort=true; ITEMS.forEach(it=>cnt[it.k]=it.avg); render(); toast('한국인 평균으로 되돌렸어요'); });
 
@@ -1210,7 +1211,7 @@ function mount({ stage, svg, read }, value) {
       box.querySelector(`[data-k="${it.k}"][data-d="1"]`).disabled=cnt[it.k]>=it.max;
     });
     const kg=r1(kgOf(cnt)), n=nOf(cnt);
-    $('rKg').textContent=kgFmt(kg); $('rCnt').textContent=nAbout(n);
+    $('rKg').textContent=kgFmt(kg); $('rCnt').textContent=isAvg()?'1,312개':nAbout(n);
     const avg=isAvg(); $('rNote').hidden=!avg; $('rHead').textContent = avg ? '한국인 평균이면 1년에 (지금은 평균값)' : '내 숫자대로면 1년에 (추정)';
     const top=[...ITEMS].sort((a,b)=>cnt[b.k]*b.g-cnt[a.k]*a.g)[0], topKg=r1(cnt[top.k]*52*top.g/1000);
     const diff=r1(kg-AVG_KG);
@@ -1220,7 +1221,7 @@ function mount({ stage, svg, read }, value) {
     const mx=Math.max(kg,AVG_KG,1);
     if(window.PILE) PILE.data(ITEMS.map(it=>cnt[it.k]*52*it.g/1000));
     $('mKg').textContent=kgFmt(kg);
-    clearTimeout(render._l); render._l=setTimeout(()=>{ $('rLive').textContent=`1년에 ${kgFmt(kg)}. ${$('rLine').textContent}`; },700);
+    $('rLive').textContent=''; clearTimeout(render._l); render._l=setTimeout(()=>{ $('rLive').textContent=`1년에 ${kgFmt(kg)}. ${$('rLine').textContent}`; },700);
 
     // 2단계
     if(needSort){ sortSwaps(); needSort=false; }
@@ -1243,7 +1244,7 @@ function mount({ stage, svg, read }, value) {
     let msg='';
     if(on){
       const p=plan();
-      $('pKg').textContent=`−${kgFmt(p.cutKg)}`;
+      $('pKg').textContent=`최대 −${kgFmt(p.cutKg)}`;
       $('pLine').textContent = `일회용품 ${nFmt(p.cutN)} 덜 써요. ${kgFmt(p.before)} → ${kgFmt(p.after)}, ${p.pct}% 줄여요.`;
       $('pHalf').textContent=`고른 품목을 모두 바꿨을 때 기준이에요. 절반만 지켜도 1년에 ${kgFmt(r1(p.cutKg/2))} 줄어요.`;
       $('pList').innerHTML=''; p.ws.forEach(w=>{ const li=document.createElement('li'); li.textContent=`${w.say} (−${kgFmt(gainOf(w))})`; $('pList').appendChild(li); });
@@ -1298,8 +1299,8 @@ function mount({ stage, svg, read }, value) {
     x.fillStyle='#f7f5ef'; p.ws.forEach((w,i)=>{ const t=`${i+1}. ${w.say}`; fit(t,700,64,40); x.fillText(t,M,720+i*100); });
     const y0=720+p.ws.length*100+70;
     x.fillStyle='rgba(255,255,255,.85)'; x.font=`500 46px ${FN}`; x.fillText('약속을 다 지키면 1년에',M,y0);
-    const big=`최대 −${kgFmt(p.cutKg)}`; fit(big,W-2*M,170,60,FD); x.fillStyle='#86dca8'; x.fillText(big,M,y0+175);
-    x.fillStyle='#f7f5ef'; x.font=`700 52px ${FN}`; x.fillText(`일회용품 ${nFmt(p.cutN)} 덜 써요`,M,y0+265);
+    const big=`최대 −${kgFmt(p.cutKg)}`; fit(big,400,170,60,FD); x.fillStyle='#86dca8'; x.fillText(big,M,y0+175);
+    x.fillStyle='#f7f5ef'; const tN=`일회용품 ${nFmt(p.cutN)} 덜 써요 (모두 지켰을 때)`; fit(tN,700,52,34); x.fillText(tN,M,y0+265);
     // 전후 막대
     const by=y0+340, bw=W-2*M, mx=Math.max(p.before,0.1);
     const bar=(lab,v,y,col)=>{ x.fillStyle='rgba(255,255,255,.85)'; x.font=`500 38px ${FN}`; x.fillText(lab,M,y); x.fillStyle='rgba(255,255,255,.14)'; x.fillRect(M,y+18,bw,34); x.fillStyle=col; x.fillRect(M,y+18,Math.max(6,bw*v/mx),34); x.fillStyle='#f7f5ef'; x.font=`700 38px ${FN}`; const t=kgFmt(v); x.fillText(t,W-M-x.measureText(t).width,y); };
@@ -1318,7 +1319,7 @@ function mount({ stage, svg, read }, value) {
   $('btnShare').addEventListener('click',async()=>{
     if(off('btnShare')){ toast('바꿀 습관을 먼저 1개 이상 골라 주세요'); return; }
     const p=plan();
-    const text=`나 1년에 일회용 플라스틱 ${kgFmt(p.before)} 쓴대 (한국 평균 19kg). ${p.ws.map(w=>w.say).join(', ')}로 1년에 최대 ${kgFmt(p.cutKg)} 줄이기로 했어. 너는 몇 kg일까? 30초면 알 수 있어 👇`;
+    const text=`나 1년에 일회용 플라스틱 ${kgFmt(p.before)} 쓰더라 (한국 평균 19kg). ${p.ws.map(w=>w.say).join(', ')}로 1년에 최대 ${kgFmt(p.cutKg)} 줄이기로 했어. 너는 몇 kg일까? 30초면 알 수 있어 👇`;
     const tail='\n(선봄 AI 박람회 출품작 · 응원은 seonbom.com/expo)';
     if(navigator.share){ try{ await navigator.share({title:'내 플라스틱 1년 치',text:text+tail,url:URLS}); return; }catch(e){ if(e&&e.name==='AbortError') return; } }
     let ok=false; try{ await navigator.clipboard.writeText(text+'\n'+URLS+tail); ok=true; }catch(e){ ok=copyFallback(text+'\n'+URLS+tail); }
