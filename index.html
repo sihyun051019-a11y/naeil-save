@@ -41,7 +41,7 @@ a{color:var(--brand-ink)}
 .skip:focus{top:12px}
 .wrap{max-width:560px;margin:0 auto;padding:0 16px}
 
-.band{background:var(--band);color:#fff;padding:10px 0 46px}
+.band{background:var(--band);color:#fff;padding:6px 0 38px}
 .top{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:44px}
 .brand{display:flex;align-items:center;gap:8px;font-weight:700;margin:0}
 .fontbtn{font:inherit;font-size:.9375rem;font-weight:700;min-height:44px;padding:0 12px;border-radius:999px;border:0;background:rgba(255,255,255,.16);color:#fff;cursor:pointer;display:flex;align-items:center;gap:6px}
@@ -154,6 +154,7 @@ h2:focus{outline:none}
 .mini.on{transform:none}
 .mini b{color:var(--sky);font-variant-numeric:tabular-nums}
 .mini .mc b{color:#86efac}
+.mini .mv{color:#fff;font-weight:700;text-decoration:underline}
 footer{text-align:center;font-size:.875rem;color:var(--sub);padding:8px 16px 40px}
 .toast{position:fixed;left:50%;top:calc(56px + env(safe-area-inset-top));transform:translate(-50%,-260%);max-width:calc(100% - 32px);width:max-content;background:#0f1f24;color:#fff;padding:12px 16px;border-radius:12px;font-size:.9375rem;z-index:40;transition:transform .25s;box-shadow:0 8px 24px rgba(0,0,0,.25)}
 .toast:not(.on){visibility:hidden;transition:transform .25s,visibility 0s .25s}
@@ -190,8 +191,8 @@ footer{text-align:center;font-size:.875rem;color:var(--sub);padding:8px 16px 40p
       <div class="row me"><span>나</span><div class="tr"><div class="fl" id="fMe"></div></div><b id="bMe">-</b></div>
       <div class="row"><span>한국 평균</span><div class="tr"><div class="fl" id="fAvg"></div></div><b>19kg</b></div>
     </div>
-    <p class="note" id="rNote">지금은 한국인 평균값이에요. 아래 숫자를 바꾸면 <b>내 결과</b>가 나와요.</p>
-    <p class="src1">평균: 그린피스·충남대 조사(2020년 소비 기준). 품목별 무게는 같은 조사의 개수와 무게로 계산했어요.</p>
+    <p class="note" id="rNote">지금은 평균값이에요. 아래 숫자를 바꾸면 <b>내 결과</b>가 나와요.</p>
+    <p class="src1">평균: 그린피스·충남대 조사(2020년 기준)</p>
   </div>
   <div class="items" id="items"></div>
   <button type="button" class="avgbtn" id="btnAvg">평균값으로 되돌리기</button>
@@ -232,7 +233,7 @@ footer{text-align:center;font-size:.875rem;color:var(--sub);padding:8px 16px 40p
   <ul class="why" style="margin-top:12px">
     <li><span class="n">약 1,300개<small>1인당 1년</small></span><p><b>한국은 일회용품을 많이 써요</b>2020년 기준 1인당 비닐봉투 533개, 배달 용기 568개, 생수병 109개, 플라스틱 컵 102개를 썼어요. 모두 1,312개예요(그린피스·충남대 조사).</p></li>
     <li><span class="n">네덜란드<small>해외 사례</small></span><p><b>내 플라스틱을 직접 세는 앱</b>네덜란드 플라스틱 수프 재단의 'My Little Plastic Footprint'는 내 사용량을 보고 하나씩 줄이게 돕는 앱이에요. 한국에도 그린피스의 '플콕조사'처럼 사용량을 기록하는 시민 조사는 있지만, 30초 계산에서 약속 카드까지 이어지는 서비스는 찾지 못해 한국 품목과 숫자로 만들었어요.</p></li>
-    <li><span class="n">약속<small>행동 연구</small></span><p><b>구체적으로 약속하면 더 잘 지켜요</b>미국 호텔 실험에서 호텔의 환경 프로그램에 참여하겠다고 약속한 손님이 실제로 더 많이 다시 썼어요. 작은 계기도 힘이 커서, 미국 워싱턴 DC 근교에서는 봉투값 5센트만 받아도 봉투 사용이 크게 줄었어요.</p></li>
+    <li><span class="n">약속<small>행동 연구</small></span><p><b>구체적으로 약속하면 더 잘 지켜요</b>해외 사례로, 미국 호텔 실험에서 호텔의 환경 프로그램에 참여하겠다고 약속한 손님이 실제로 더 많이 다시 썼어요. 작은 계기도 힘이 커서, 미국 워싱턴 DC 근교에서는 봉투값 5센트만 받아도 봉투 사용이 크게 줄었어요.</p></li>
   </ul>
   <details class="src">
     <summary>출처와 계산 방법</summary>
@@ -243,7 +244,7 @@ footer{text-align:center;font-size:.875rem;color:var(--sub);padding:8px 16px 40p
       <li lang="en">Homonoff, T. A. (2018). Can Small Incentives Have Large Effects? The Impact of Taxes versus Bonuses on Disposable Bag Use. American Economic Journal: Economic Policy, 10(4), 177–210.</li>
       <li lang="en">Plastic Soup Foundation, My Little Plastic Footprint (app).</li>
       <li>텀블러 할인은 카페마다 달라요. 계산에는 1잔 300원을 썼어요.</li>
-      <li>습관별 줄어드는 양은 그 품목을 모두 바꿨을 때의 최대치예요(배달은 주 1번, 용기 3개 기준). '100명 중 1명' 계산은 인구 5,170만 명의 1%가 내 약속을 모두 지킨다고 가정한 최대치예요.</li>
+      <li>습관별 줄어드는 양은 그 품목을 모두 바꿨을 때의 최대치예요(배달은 주 1번, 용기 3개 기준). '51만 명(국민 1%)' 계산은 인구 5,170만 명의 1%가 내 약속을 모두 지킨다고 가정한 최대치예요.</li>
       <li>그린피스 '플콕조사'는 시민이 일주일 동안 쓴 플라스틱을 기록하는 조사예요.</li>
     </ol>
   </details>
@@ -255,7 +256,7 @@ footer{text-align:center;font-size:.875rem;color:var(--sub);padding:8px 16px 40p
   <a href="https://seonbom.com/expo" target="_blank" rel="noopener">'내 플라스틱 1년 치'에 한 표 주기<span class="sr-only">(새 창)</span></a>
 </section>
 </main>
-<div class="mini" id="mini" aria-hidden="true"><span>내 1년 <b id="mKg">-</b></span><span class="mc" id="mCut" hidden>약속 <b id="mCutKg">-</b></span></div>
+<div class="mini" id="mini" aria-hidden="true"><span>내 1년 <b id="mKg">-</b></span><span class="mc" id="mCut" hidden>약속 <b id="mCutKg">-</b></span><a class="mv" href="https://seonbom.com/expo" target="_blank" rel="noopener" tabindex="-1">한 표 주기</a></div>
 <footer>회원가입·서버 저장 없이 무료 · 고른 내용은 이 기기에만 있어요</footer>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <canvas id="cv" width="1080" height="1920" hidden></canvas>
@@ -384,9 +385,9 @@ footer{text-align:center;font-size:.875rem;color:var(--sub);padding:8px 16px 40p
       $('pKg').textContent=`−${kgFmt(p.cutKg)}`;
       $('pLine').textContent = `일회용품 ${nFmt(p.cutN)} 덜 써요. ${kgFmt(p.before)} → ${kgFmt(p.after)}, ${p.pct}% 줄여요.`;
       $('pList').innerHTML=''; p.ws.forEach(w=>{ const li=document.createElement('li'); li.textContent=`${w.say} (−${kgFmt(gainOf(w))})`; $('pList').appendChild(li); });
-      $('pMoney').textContent = p.money>0 ? `컵을 모두 텀블러로 바꾸면 할인으로 1년에 최대 약 ${p.money.toLocaleString('ko-KR')}원도 아껴요(1잔 ${TUMBLER_WON}원 할인하는 카페 기준).` : '';
+      $('pMoney').textContent = p.money>0 ? `컵을 모두 텀블러로 바꾸면 할인으로 1년에 최대 약 ${p.money.toLocaleString('ko-KR')}원도 아껴요(할인해 주는 카페에서, 1잔 ${TUMBLER_WON}원 기준).` : '';
       const ton=Math.round(p.cutKg*517000/1000/100)*100;
-      $('pCrowd').textContent = ton>=100 ? `나 혼자면 ${kgFmt(p.cutKg)}이지만, 51만 명(국민 1%)이 같은 약속을 지키면 최대 약 ${ton.toLocaleString('ko-KR')}톤이에요.` : '';
+      $('pCrowd').textContent = ton>=100 ? `나 혼자면 ${kgFmt(p.cutKg)}이지만, 51만 명(국민 1%)이 같은 약속을 모두 지킨다면, 단순 계산으로 최대 약 ${ton.toLocaleString('ko-KR')}톤이에요.` : '';
       $('pCrowd').hidden = !(ton>=100);
       msg=`${picked.length}개 골랐어요. 1년에 최대 ${kgFmt(p.cutKg)} 줄어요.${picked.length<MAXPICK?` ${MAXPICK-picked.length}개 더 고를 수 있어요.`:''}`;
       clearTimeout(render._p); const dp=()=>{ drawCard(); $('cardPrev').src=$('cv').toDataURL('image/jpeg',.7); }; if(!$('cardPrev').getAttribute('src')) dp(); else render._p=setTimeout(dp,200);
