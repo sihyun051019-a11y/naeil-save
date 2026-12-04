@@ -67,9 +67,9 @@ a:hover{text-decoration-color:var(--accent)}
 h1,h2{text-wrap:balance}
 h1{font-family:var(--f-display);font-weight:400;font-size:2.5rem;line-height:1.12;margin:0 0 12px;letter-spacing:-.01em;overflow-wrap:break-word;min-width:0}
 h1 em{font-style:normal;color:var(--accent)}
-.gets{list-style:none;margin:14px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px 8px}
-.gets li{font-size:.875rem;font-weight:600;padding:5px 10px;border:1.5px solid var(--ink);color:var(--ink)}
-.gets li:first-child{background:var(--ink);color:var(--paper)}
+.gets{list-style:none;margin:12px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:4px 14px}
+.gets li{font-size:.9375rem;font-weight:600;color:var(--ink)}
+.gets li::before{content:"✓ ";color:var(--accent)}
 .lead{margin:0;font-family:var(--f-serif);font-size:1.125rem;line-height:1.55;color:var(--ink-2)}
 .lead b{font-weight:500;color:var(--ink)}
 
@@ -127,7 +127,8 @@ h2:focus{outline:none}
 .sw input:focus-visible + label{outline:2px solid var(--focus);outline-offset:2px}
 .sw input:disabled + label{color:var(--muted);cursor:not-allowed}
 .sw input:disabled + label .bx{border-color:var(--rule-2);background:var(--paper-2)}
-.swaps.full .sw input:not(:checked):not(:disabled) + label{color:var(--muted);cursor:not-allowed;opacity:.55}
+.swaps.full .sw input:not(:checked):not(:disabled) + label{color:var(--muted);cursor:not-allowed;opacity:.8}
+.swaps.full .sw input:not(:checked):not(:disabled) + label .t1::after{content:" (3개 다 골랐어요)";font-weight:500;font-size:.8125rem;color:var(--muted)}
 .swaps.full .sw input:not(:checked):not(:disabled) + label .bx{border-color:var(--rule-2);background:var(--paper-2)}
 .sw .st{flex:1;min-width:0}
 .sw .t1{font-weight:600;display:block}
@@ -147,7 +148,6 @@ h2:focus{outline:none}
 .vchip{display:flex;align-items:center;justify-content:center;min-height:48px;margin:16px 0 0;border:2px solid var(--ink);color:var(--ink);font-weight:600;text-decoration:none}
 .plan .crowd{margin:12px 0 0;padding:12px 0 0;border-top:1px solid var(--rule);font-family:var(--f-serif);font-size:1rem}
 .prev{margin:20px 0 0;display:flex;flex-direction:column;align-items:center;gap:8px}
-.prev.busy img{opacity:.6}
 html{scroll-padding-top:72px}
 .prev img{transition:opacity .12s var(--ease);width:min(60%,240px);height:auto;aspect-ratio:9/16;background:var(--band);outline:1px solid var(--rule)}
 .prev figcaption{font-size:.875rem;color:var(--muted)}
@@ -206,7 +206,7 @@ footer{text-align:center;font-size:.875rem;color:var(--muted);padding:16px 16px 
     <div class="hero">
     <h1>내가 1년에 쓰는 일회용 플라스틱, <em>몇 kg</em>일까요?</h1>
     <p class="lead">한국인 평균은 <b>약 19kg</b>이에요. 내 숫자 넣기는 30초, 줄이기 약속 카드까지 1분이면 돼요.</p>
-    <ul class="gets" aria-label="이 앱에서 받는 것"><li>내 1년 kg</li><li>줄일 수 있는 양</li><li>약속 카드 이미지</li></ul>
+    <ul class="gets" aria-label="이 앱에서 받는 것"><li>내 1년 kg 알기</li><li>줄일 양 계산</li><li>약속 카드 받기</li></ul>
     </div>
 </header>
 
@@ -214,13 +214,13 @@ footer{text-align:center;font-size:.875rem;color:var(--muted);padding:16px 16px 
 <section class="card" id="count" aria-labelledby="h1s">
   <span class="step">1단계, 내 숫자</span>
   <h2 id="h1s" tabindex="-1">일주일에 몇 개 쓰나요?</h2>
-  <p class="desc">아래 숫자를 바꾸면 바로 계산돼요. <b>가운데 숫자를 눌러 직접 입력</b>해도 돼요.</p>
+  <p class="desc">+, − 버튼을 누르거나 <b>가운데 숫자를 눌러 직접 입력</b>하세요.</p>
   <div class="res">
     <p class="rh" id="rHead">한국인 평균이면 1년에</p>
     <p class="rn"><span id="rKg">0kg</span><small id="rCnt">0개</small></p>
     <p class="rl" id="rLine"></p>
     <p class="sr-only" id="rLive" aria-live="polite"></p>
-    <p class="note" id="rNote">지금은 평균값이에요. 아래 숫자를 바꾸면 <b>내 결과</b>가 나와요.</p>
+    <p class="note" id="rNote">아래 숫자를 바꾸면 <b>내 결과</b>로 바뀌어요.</p>
   </div>
   <div class="items" id="items"></div>
   <button type="button" class="avgbtn" id="btnAvg">평균값으로 되돌리기</button>
@@ -1253,7 +1253,7 @@ function mount({ stage, svg, read }, value) {
       $('pCrowd').textContent = ton>=100 ? `나 혼자면 ${kgFmt(p.cutKg)}이지만, 51만 명(국민 1%)이 같은 약속을 모두 지킨다면, 단순 계산으로 최대 약 ${ton.toLocaleString('ko-KR')}톤이에요.` : '';
       $('pCrowd').hidden = !(ton>=100);
       msg=`${picked.length}개 골랐어요. 1년에 최대 ${kgFmt(p.cutKg)} 줄어요.${picked.length<MAXPICK?` ${MAXPICK-picked.length}개 더 고를 수 있어요.`:''}`;
-      clearTimeout(render._p); const dp=()=>{ (document.fonts&&document.fonts.load?Promise.all([document.fonts.load('400 100px "Black Han Sans"'),document.fonts.load('600 40px "IBM Plex Sans KR"')]).catch(()=>{}):Promise.resolve()).then(()=>{ drawCard(); $('cardPrev').src=$('cv').toDataURL('image/jpeg',.7); }); }; $('prevBox').classList.add('busy'); dp(); render._p=setTimeout(()=>$('prevBox').classList.remove('busy'),120);
+      clearTimeout(render._p); const dp=()=>{ (document.fonts&&document.fonts.load?Promise.all([document.fonts.load('400 100px "Black Han Sans"'),document.fonts.load('600 40px "IBM Plex Sans KR"')]).catch(()=>{}):Promise.resolve()).then(()=>{ drawCard(); $('cardPrev').src=$('cv').toDataURL('image/jpeg',.88); }); }; $('prevBox').classList.add('busy'); dp(); render._p=setTimeout(()=>$('prevBox').classList.remove('busy'),120);
       $('mCut').hidden=false; $('mCutKg').textContent=`최대 −${kgFmt(p.cutKg)}`;
     } else { $('mCut').hidden=true; $('saved').hidden=true; }
     $('pickMsg').textContent = msg;
