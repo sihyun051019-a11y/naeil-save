@@ -114,7 +114,7 @@ h2:focus{outline:none}
 .stp input{font-family:var(--f-display);width:100%;min-height:44px;text-align:center;font-size:1.375rem;font-variant-numeric:tabular-nums;border:0;border-bottom:1px solid var(--rule-2);background:transparent;color:var(--ink);padding:0;-moz-appearance:textfield}
 .stp input:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
 .stp input::-webkit-outer-spin-button,.stp input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
-.stp .vb small{display:block;font-size:.75rem;color:var(--muted);line-height:1.4}
+.stp .vb small{display:block;font-size:.8125rem;color:var(--muted);line-height:1.4}
 .avgbtn{font:inherit;font-size:.875rem;font-weight:500;color:var(--ink);background:none;border:0;min-height:44px;padding:0;margin:8px 0 0;cursor:pointer;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
 
 /* 2단계 습관 */
@@ -145,11 +145,12 @@ h2:focus{outline:none}
 .plan li{margin:4px 0}
 .plan .money{margin:8px 0 0;font-size:.9375rem}
 .plan .as{margin:8px 0 0;font-size:.875rem;color:var(--muted)}
+.vchip[hidden]{display:none}
 .vchip{display:flex;align-items:center;justify-content:center;min-height:48px;margin:16px 0 0;border:2px solid var(--ink);color:var(--ink);font-weight:600;text-decoration:none}
 .plan .crowd{margin:12px 0 0;padding:12px 0 0;border-top:1px solid var(--rule);font-family:var(--f-serif);font-size:1rem}
 .prev{margin:20px 0 0;display:flex;flex-direction:column;align-items:center;gap:8px}
 html{scroll-padding-top:72px}
-.prev img{transition:opacity .12s var(--ease);width:min(60%,240px);height:auto;aspect-ratio:9/16;background:var(--band);outline:1px solid var(--rule)}
+.prev img{transition:opacity .12s var(--ease);width:min(78%,300px);height:auto;aspect-ratio:9/16;background:var(--band);outline:1px solid var(--rule)}
 .prev figcaption{font-size:.875rem;color:var(--muted)}
 .weeks{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:20px 0 0;padding:16px 0 0;border-top:1px solid var(--rule)}
 .weeks .wl{font-size:.875rem;color:var(--muted);grid-column:1/-1}
@@ -1294,7 +1295,8 @@ function mount({ stage, svg, read }, value) {
     x.fillStyle='#f7f5ef'; x.fillRect(M,150,W-2*M,8); x.fillStyle='#86dca8'; x.font=`600 44px ${FN}`; x.fillText('내 플라스틱 1년 치, 나의 약속',M,230);
     x.fillStyle='rgba(255,255,255,.85)'; x.font=`500 46px ${FN}`; x.fillText('지금 나는 1년에 일회용 플라스틱',M,330);
     x.fillStyle='#f7f5ef'; const t0=`${kgFmt(p.before)} · ${nAbout(nOf(cnt))}`; fit(t0,400,104,50,FD); x.fillText(t0,M,440);
-    x.fillStyle='rgba(255,255,255,.25)'; x.fillRect(M,510,W-2*M,2);
+    { const pc=Math.round((p.before-AVG_KG)/AVG_KG*100); const tc=Math.abs(pc)<3?'한국 평균(19kg)과 거의 같아요':`한국 평균(19kg)보다 ${Math.abs(pc)}% ${pc>0?'많아요':'적어요'}`; x.fillStyle='#86dca8'; x.font=`700 38px ${FN}`; x.fillText(tc,M,500); }
+    x.fillStyle='rgba(255,255,255,.25)'; x.fillRect(M,530,W-2*M,2);
     x.fillStyle='rgba(255,255,255,.85)'; x.font=`500 46px ${FN}`; x.fillText('이렇게 바꿀게요',M,610);
     x.fillStyle='#f7f5ef'; p.ws.forEach((w,i)=>{ const t=`${i+1}. ${w.say}`; fit(t,700,64,40); x.fillText(t,M,720+i*100); });
     const y0=720+p.ws.length*100+70;
@@ -1313,7 +1315,7 @@ function mount({ stage, svg, read }, value) {
   function download(name,blob){ const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=name; document.body.appendChild(a); a.click(); setTimeout(()=>{URL.revokeObjectURL(a.href); a.remove();},1500); }
   $('btnCard').addEventListener('click',()=>{
     if(off('btnCard')){ toast('바꿀 습관을 먼저 1개 이상 골라 주세요'); $('h2s').scrollIntoView({block:'start'}); return; }
-    drawCard(); $('cv').toBlob(b=>{ download('plastic-promise.png',b); toast('약속 카드를 저장했어요. 사진첩이나 다운로드 폴더를 확인해 주세요'); $('saved').hidden=false; $('saved').scrollIntoView({block:'nearest',behavior:'smooth'}); });
+    drawCard(); $('cv').toBlob(b=>{ download('plastic-promise.png',b); $('saved').hidden=false; document.querySelector('.vchip').hidden=true; $('saved').scrollIntoView({block:'nearest',behavior:'smooth'}); });
   });
   function copyFallback(t){ const prev=document.activeElement, ta=document.createElement('textarea'); ta.value=t; ta.setAttribute('readonly',''); ta.style.position='fixed'; ta.style.top='0'; ta.style.opacity='0'; document.body.appendChild(ta); ta.select(); let ok=false; try{ ok=document.execCommand('copy'); }catch(e){} ta.remove(); if(prev) prev.focus({preventScroll:true}); return ok; }
   $('btnShare').addEventListener('click',async()=>{
