@@ -287,7 +287,7 @@ details.deep > summary{display:flex;align-items:center;justify-content:space-bet
 .kpis[hidden]{display:none}
 body.big button.act{white-space:normal}
 @media (max-width:340px){.btns{grid-template-columns:1fr}}
-@media (max-width:380px){.kicker .opt{font-size:0}.kicker .opt::after{content:"대학생이 AI와 만든 계산기";font-size:12.5px}}
+@media (max-width:380px){.kicker .opt{font-size:0}.kicker .opt::after{content:"대학생이 AI와 만든 계산기" / "";font-size:12.5px}}
 body.big .btns{grid-template-columns:1fr}
 body.big .row{grid-template-columns:1fr}
 .chip{word-break:keep-all;overflow-wrap:normal}
@@ -314,7 +314,7 @@ footer{max-width:640px;margin:0 auto;padding:6px 16px 48px;font-size:14px;color:
     <h1><span id="h1a">오늘은 그대로 쓰고,</span><br><em id="h1b">월급 오를 때만</em> 더 모으세요</h1>
     <p class="lead" id="lead">오른 돈의 일부만 저축하니, 쓸 수 있는 돈은 한 번도 줄지 않아요.</p>
     <ul class="proof">
-      <li><span id="proof1">노벨경제학상 수상자 탈러와 베나치 교수의 실험에서, 가입자 저축률이 40개월 만에 <b class="nw">3.5% → 13.6%</b>로 올랐어요 <small class="sm" lang="en">Save More Tomorrow, 2004</small></span></li>
+      <li><span id="proof1">탈러(노벨경제학상)와 베나치 교수의 실험에서, 가입자 저축률이 40개월 만에 <b class="nw">3.5% → 13.6%</b>로 올랐어요 <small class="sm" lang="en">Save More Tomorrow, 2004</small></span></li>
       <li><span>미국은 새 퇴직연금에 자동 증액이 기본, <b>한국엔 아직 이런 장치가 없어요</b></span></li>
     </ul>
     <div class="heroStat">
@@ -465,8 +465,8 @@ footer{max-width:640px;margin:0 auto;padding:6px 16px 48px;font-size:14px;color:
 </section>
 
 <section class="card" aria-labelledby="h-act">
-  <h2 id="h-act" tabindex="-1"><span class="no" aria-hidden="true">3</span>약속은 오늘, 해마다 1분이면 돼요</h2>
-  <p class="hint" style="margin-top:-4px">미리 정해 두고 자동이체를 예약해 두면, 월급 오를 때 1분만 쓰면 돼요.</p>
+  <h2 id="h-act" tabindex="-1"><span class="no" aria-hidden="true">3</span><span id="actT">약속은 오늘, 해마다 1분이면 돼요</span></h2>
+  <p class="hint" id="actSub" style="margin-top:-4px">미리 정해 두고 자동이체를 예약해 두면, 월급 오를 때 1분만 쓰면 돼요.</p>
   <ol class="steps">
     <li id="step1"><b>알림 받기</b>: 월급 오르는 달마다 할 일을 달력이 알려 줘요.</li>
     <li><b>약속 카드 올리기</b>: 배경화면이나 단톡방에 올려 두세요. 남에게 말한 약속은 더 잘 지켜져요.</li>
@@ -553,7 +553,7 @@ footer{max-width:640px;margin:0 auto;padding:6px 16px 48px;font-size:14px;color:
   const ids = ['pay','save','raise','month','share','ret','cap','years','infl','bn','ba'];
   const lim = {pay:[30,5000],save:[0,5000],raise:[0,20],month:[1,12],share:[10,100],ret:[0,15],cap:[5,80],years:[1,40],infl:[0,10],bn:[1,12],ba:[1,5000]};
   const ints = ['pay','save','bn','ba','years','cap'];
-  const unitMsg = {pay:'만 원',save:'만 원',raise:'%',ret:'%',cap:'%',years:'년',infl:'%',bn:'번',ba:'만 원'};
+  const unitMsg = {pay:'만 원',save:'만 원',raise:'%',ret:'%',cap:'%',years:'년',infl:'%',bn:'달',ba:'만 원'};
   const names = {save:'저축액',raise:'인상률',ret:'수익률',cap:'저축률 상한',years:'기간',infl:'물가 상승률',bn:'많이 번 달 횟수',ba:'더 번 돈'};
   const reduce = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
   let mode = 'r';
@@ -656,7 +656,7 @@ footer{max-width:640px;margin:0 auto;padding:6px 16px 48px;font-size:14px;color:
     for(let v=0; v<=max+1e-6; v+=step){
       const y = Y(v);
       g += `<line x1="${L}" x2="${W-R}" y1="${y}" y2="${y}" stroke="var(--line)" ${v?'stroke-dasharray="2 6"':''}/>`;
-      if(v) g += `<text aria-hidden="true" aria-hidden="true" x="${L}" y="${y-9}" font-size="32" fill="var(--sub)" ${halo}>${shortWon(v)}</text>`;
+      if(v) g += `<text aria-hidden="true" x="${L}" y="${y-9}" font-size="32" fill="var(--sub)" ${halo}>${shortWon(v)}</text>`;
     }
     const tstep = n<=5?1:(n<=10?2:(n<=20?5:10));
     for(let t=0;t<=n;t+=tstep){
@@ -678,7 +678,7 @@ footer{max-width:640px;margin:0 auto;padding:6px 16px 48px;font-size:14px;color:
   }
 
   function heroBars(rows, intro){
-    const W=320,H=80, n=rows.length, gapW=n>25?2:3;
+    const W=320,H=56, n=rows.length, gapW=n>25?2:3;
     const bw = (W-(n-1)*gapW)/n;
     let g='';
     if(mode==='r'){
@@ -737,7 +737,9 @@ footer{max-width:640px;margin:0 auto;padding:6px 16px 48px;font-size:14px;color:
     $('cta').firstChild.textContent = m==='r' ? '내 월급으로 계산하기' : '내 수입으로 계산하기';
     $('h1a').textContent = m==='r' ? '오늘은 그대로 쓰고,' : '평소대로 쓰고,';
     $('h1b').textContent = m==='r' ? '월급 오를 때만' : '잘 번 달에만';
-    $('proof1').innerHTML = m==='r' ? '노벨경제학상 수상자 탈러와 베나치 교수의 실험에서, 가입자 저축률이 40개월 만에 <b class="nw">3.5% → 13.6%</b>로 올랐어요 <small class="sm" lang="en">Save More Tomorrow, 2004</small>' : '탈러·베나치의 \'오를 때만 더 저축\' 원리를 <b class="nw">잘 번 달</b>에 응용했어요';
+    $('proof1').innerHTML = m==='r' ? '탈러(노벨경제학상)와 베나치 교수의 실험에서, 가입자 저축률이 40개월 만에 <b class="nw">3.5% → 13.6%</b>로 올랐어요 <small class="sm" lang="en">Save More Tomorrow, 2004</small>' : '탈러·베나치의 \'오를 때만 더 저축\' 원리를 <b class="nw">잘 번 달</b>에 응용했어요';
+    $('actT').textContent = m==='r' ? '약속은 오늘, 해마다 1분이면 돼요' : '약속은 오늘, 잘 번 달에 1분이면 돼요';
+    $('actSub').textContent = m==='r' ? '미리 정해 두고 자동이체를 예약해 두면, 월급 오를 때 1분만 쓰면 돼요.' : '매달 1일 알림이 오면, 지난달 더 번 돈의 몫만 저축 통장으로 옮기면 돼요.';
     $('lead').textContent = m==='r'
       ? '오른 돈의 일부만 저축하니, 쓸 수 있는 돈은 한 번도 줄지 않아요.'
       : '평소보다 많이 들어온 달에만 그 일부를 저축해요. 평소 생활비는 한 푼도 줄지 않아요.';
@@ -803,10 +805,10 @@ footer{max-width:640px;margin:0 auto;padding:6px 16px 48px;font-size:14px;color:
     const spend0 = p.pay - p.save, mo = spend0>0 ? diff/spend0 : 0;
     let eq = '';
     if(diff>=1 && spend0>0){
-      if(mo>=1200){ eq = '생활비 100년 치가 넘어요'; }
+      if(mo>=1200){ eq = '생활비 100년 치 이상이에요'; }
       else if(mo>=12){ const Y=Math.floor(mo/12), M=Math.round(mo-Y*12); eq = `생활비 약 ${Y.toLocaleString('ko-KR')}년${M&&M<12?` ${M}개월`:''} 치`; }
       else if(mo>=1) eq = `생활비 약 ${Math.round(mo)}개월 치`;
-      if(eq) eq += '예요';
+      if(eq && !/이에요$/.test(eq)) eq += '예요';
     }
     $('equiv').textContent = eq;
     { const ex=s.conS-s.conB, gr=diff-ex; $('split').innerHTML = diff>=1 ? `<span>모인 돈 <b>${won(s.balS)}</b></span><span>${mode==='r'?'지금처럼':'평소대로'} <b>${won(s.balB)}</b></span><span>그중 내가 더 넣은 돈 <b>${won(ex)}</b></span>${mode==='r' && p.years>4 ? (()=>{ const q4=simulate(Object.assign({},p,{stop:4})); const d4=q4.balS-q4.balB; return d4>=1?`<span>인상 4번만 지켜도 <b>${plus(d4)}</b></span>`:''; })() : ''}` : ''; }
@@ -947,7 +949,7 @@ footer{max-width:640px;margin:0 auto;padding:6px 16px 48px;font-size:14px;color:
       $('icsLabel').textContent = '매달 알림 받기';
       $('step3').innerHTML = `<b>잘 번 달에 1분</b>: 더 번 돈의 ${p.share}%만 저축 통장으로 옮기면 끝이에요.`;
     }
-    const icsOff = noRaise || (mode==='r' && diff<1); if(icsOff) $('btnIcs').setAttribute('aria-disabled','true');
+    const icsOff = noRaise || (mode==='r' && diff<1); if(icsOff) $('btnIcs').setAttribute('aria-disabled','true'); if(diff<1){ $('btnShare').setAttribute('aria-disabled','true'); $('btnCard').setAttribute('aria-disabled','true'); }
     $('icsHint').textContent = icsOff ? '지금 조건에선 늘릴 저축이 없어서 달력 알림을 만들 수 없어요. 위 안내대로 숫자를 바꾸면 켜져요.' : (mode==='r' ? "달력 알림은 파일로 내려받아요. 열고 '추가'를 누르면 월급 오르는 달마다(최대 10번) 알림이 들어가요." : "달력 알림은 파일로 내려받아요. 열고 '추가'를 누르면 매달 1일에 알림이 들어가요.");
 
     drawCard();
@@ -1079,7 +1081,7 @@ footer{max-width:640px;margin:0 auto;padding:6px 16px 48px;font-size:14px;color:
     (modalReturn||$('btnCard')).focus();
   }
   async function saveCard(){
-    if(blocked('btnCard') || !last){ toast('입력을 먼저 고쳐 주세요'); return; }
+    if(blocked('btnCard') || !last){ toast(last && last.s.balS-last.s.balB<1 ? '지금 조건에선 더 모이는 돈이 없어요. 위 안내대로 숫자를 바꿔 보세요' : '입력을 먼저 고쳐 주세요'); return; }
     const blob = await new Promise(res=>$('cardCanvas').toBlob(res,'image/png'));
     if(!blob) return;
     const file = new File([blob],'naeil-save-card.png',{type:'image/png'});
@@ -1095,7 +1097,7 @@ footer{max-width:640px;margin:0 auto;padding:6px 16px 48px;font-size:14px;color:
     document.body.appendChild(ta); ta.select(); let ok=false; try{ ok=document.execCommand('copy'); }catch(e){} ta.remove(); if(prev) prev.focus({preventScroll:true}); return ok;
   }
   async function share(){
-    if(blocked('btnShare') || !last){ toast('입력을 먼저 고쳐 주세요'); return; }
+    if(blocked('btnShare') || !last){ toast(last && last.s.balS-last.s.balB<1 ? '지금 조건에선 더 모이는 돈이 없어요. 위 안내대로 숫자를 바꿔 보세요' : '입력을 먼저 고쳐 주세요'); return; }
     const {p,s} = last, d = won(s.balS-s.balB);
     const url = shareUrl()+`?mode=${p.mode}&share=${p.share}&years=${p.years}`;
     const pct = p.share===50?'절반':p.share+'%';
