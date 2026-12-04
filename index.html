@@ -27,7 +27,7 @@
   --f-body:"IBM Plex Sans KR","Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;
   --f-serif:"Noto Serif KR","Nanum Myeongjo","AppleMyungjo",serif;
   --rule-heavy:4px; --ease:cubic-bezier(.32,.72,0,1);
-  --hairline-plate:var(--band); --hairline-hi:#f7f5ef; --hairline-edge:#9c9a93; --hairline-mid:#5c5d63; --hairline-lo:#45464d;
+  --hairline-plate:var(--band); --hairline-hi:#86dca8; --hairline-edge:#c9c7c0; --hairline-mid:#7a7b82; --hairline-lo:#5a5b62;
   color-scheme:light;
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
@@ -35,14 +35,14 @@
   --accent:#74d39b; --accent-ink:#0c1a11; --focus:#74d39b; --good-soft:#18261c;
   --band:#22231f; --band-ink:#eeebe3; --band-sub:#b9b6ad; --band-accent:#86dca8; --band-rule:#3a3b36;
   --scrim:#eeebe3; --scrim-ink:#121310;
-  --hairline-plate:#22231f; --hairline-hi:#eeebe3; --hairline-edge:#8d8b84; --hairline-mid:#55564f; --hairline-lo:#3f403a;
+  --hairline-plate:#22231f; --hairline-hi:#86dca8; --hairline-edge:#bdbab2; --hairline-mid:#75766e; --hairline-lo:#55564f;
   color-scheme:dark}}
 :root[data-theme="dark"]{
   --paper:#121310; --paper-2:#1b1c18; --ink:#eeebe3; --ink-2:#d2cfc6; --muted:#a39f95; --rule:#2f302b; --rule-2:#6b6961;
   --accent:#74d39b; --accent-ink:#0c1a11; --focus:#74d39b; --good-soft:#18261c;
   --band:#22231f; --band-ink:#eeebe3; --band-sub:#b9b6ad; --band-accent:#86dca8; --band-rule:#3a3b36;
   --scrim:#eeebe3; --scrim-ink:#121310;
-  --hairline-plate:#22231f; --hairline-hi:#eeebe3; --hairline-edge:#8d8b84; --hairline-mid:#55564f; --hairline-lo:#3f403a;
+  --hairline-plate:#22231f; --hairline-hi:#86dca8; --hairline-edge:#bdbab2; --hairline-mid:#75766e; --hairline-lo:#55564f;
   color-scheme:dark}
 html{-webkit-text-size-adjust:100%;scroll-padding-top:64px;overflow-x:clip}
 html.big{font-size:118.75%}
@@ -147,7 +147,9 @@ h2:focus{outline:none}
 .vchip{display:flex;align-items:center;justify-content:center;min-height:48px;margin:16px 0 0;border:2px solid var(--ink);color:var(--ink);font-weight:600;text-decoration:none}
 .plan .crowd{margin:12px 0 0;padding:12px 0 0;border-top:1px solid var(--rule);font-family:var(--f-serif);font-size:1rem}
 .prev{margin:20px 0 0;display:flex;flex-direction:column;align-items:center;gap:8px}
-.prev img{width:min(60%,240px);height:auto;aspect-ratio:9/16;background:var(--band);outline:1px solid var(--rule)}
+.prev.busy img{opacity:.6}
+html{scroll-padding-top:72px}
+.prev img{transition:opacity .12s var(--ease);width:min(60%,240px);height:auto;aspect-ratio:9/16;background:var(--band);outline:1px solid var(--rule)}
 .prev figcaption{font-size:.875rem;color:var(--muted)}
 .weeks{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:20px 0 0;padding:16px 0 0;border-top:1px solid var(--rule)}
 .weeks .wl{font-size:.875rem;color:var(--muted);grid-column:1/-1}
@@ -214,7 +216,7 @@ footer{text-align:center;font-size:.875rem;color:var(--muted);padding:16px 16px 
   <h2 id="h1s" tabindex="-1">일주일에 몇 개 쓰나요?</h2>
   <p class="desc">아래 숫자를 바꾸면 바로 계산돼요. <b>가운데 숫자를 눌러 직접 입력</b>해도 돼요.</p>
   <div class="res">
-    <p class="rh">이대로면 1년에 (추정)</p>
+    <p class="rh" id="rHead">한국인 평균이면 1년에</p>
     <p class="rn"><span id="rKg">0kg</span><small id="rCnt">0개</small></p>
     <p class="rl" id="rLine"></p>
     <p class="sr-only" id="rLive" aria-live="polite"></p>
@@ -1173,9 +1175,11 @@ function mount({ stage, svg, read }, value) {
   });
   box.addEventListener('input',e=>{
     const k=e.target.dataset.in; if(!k) return; const it=itemOf(k); const v=parseInt(e.target.value,10);
-    if(isNaN(v)) return; if(v>it.max){ e.target.value=it.max; toast(`한 주에 최대 ${it.max}개까지 넣을 수 있어요`); } if(v<0||String(e.target.value).includes('.')){ e.target.value=Math.max(0,Math.round(+e.target.value)||0); } cnt[k]=Math.max(0,Math.min(it.max,Math.round(v))); needSort=true; render(true);
+    if(isNaN(v)) return; if(v>it.max){ e.target.value=it.max; toast(`한 주에 최대 ${it.max}개까지 넣을 수 있어요`); } if(v<0||String(e.target.value).includes('.')){ e.target.value=Math.max(0,Math.round(+e.target.value)||0); toast('개수는 0 이상의 정수로 계산돼요'); } cnt[k]=Math.max(0,Math.min(it.max,Math.round(v))); needSort=true; render(true);
   });
-  box.addEventListener('change',e=>{ if(e.target.dataset.in) render(); });
+  box.addEventListener('change',e=>{ const k=e.target.dataset.in; if(!k) return; const it=itemOf(k), raw=String(e.target.value).trim(), n=Number(raw);
+    if(raw===''||isNaN(n)) toast(`비어 있어서 ${cnt[k]}개로 두었어요`); else if(n>it.max){ cnt[k]=it.max; toast(`한 주에 최대 ${it.max}개까지 넣을 수 있어요`); } else if(n<0||n!==Math.round(n)){ cnt[k]=Math.max(0,Math.round(n)); toast('개수는 0 이상의 정수로 계산돼요'); }
+    needSort=true; render(); });
   box.addEventListener('focusin',e=>{ if(e.target.dataset.in) setTimeout(()=>{ try{e.target.select()}catch(_){} },0); });
   $('btnAvg').addEventListener('click',()=>{ needSort=true; ITEMS.forEach(it=>cnt[it.k]=it.avg); render(); toast('한국인 평균으로 되돌렸어요'); });
 
@@ -1207,7 +1211,7 @@ function mount({ stage, svg, read }, value) {
     });
     const kg=r1(kgOf(cnt)), n=nOf(cnt);
     $('rKg').textContent=kgFmt(kg); $('rCnt').textContent=nAbout(n);
-    const avg=isAvg(); $('rNote').hidden=!avg;
+    const avg=isAvg(); $('rNote').hidden=!avg; $('rHead').textContent = avg ? '한국인 평균이면 1년에 (지금은 평균값)' : '내 숫자대로면 1년에 (추정)';
     const top=[...ITEMS].sort((a,b)=>cnt[b.k]*b.g-cnt[a.k]*a.g)[0], topKg=r1(cnt[top.k]*52*top.g/1000);
     const diff=r1(kg-AVG_KG);
     $('rLine').textContent = kg<0.05 ? '일회용 플라스틱을 거의 안 쓰고 계세요'
@@ -1248,7 +1252,7 @@ function mount({ stage, svg, read }, value) {
       $('pCrowd').textContent = ton>=100 ? `나 혼자면 ${kgFmt(p.cutKg)}이지만, 51만 명(국민 1%)이 같은 약속을 모두 지킨다면, 단순 계산으로 최대 약 ${ton.toLocaleString('ko-KR')}톤이에요.` : '';
       $('pCrowd').hidden = !(ton>=100);
       msg=`${picked.length}개 골랐어요. 1년에 최대 ${kgFmt(p.cutKg)} 줄어요.${picked.length<MAXPICK?` ${MAXPICK-picked.length}개 더 고를 수 있어요.`:''}`;
-      clearTimeout(render._p); const dp=()=>{ (document.fonts&&document.fonts.load?Promise.all([document.fonts.load('400 100px "Black Han Sans"'),document.fonts.load('600 40px "IBM Plex Sans KR"')]).catch(()=>{}):Promise.resolve()).then(()=>{ drawCard(); $('cardPrev').src=$('cv').toDataURL('image/jpeg',.7); }); }; if($('cardPrev').src.startsWith('data:image/gif')) dp(); else render._p=setTimeout(dp,200);
+      clearTimeout(render._p); const dp=()=>{ (document.fonts&&document.fonts.load?Promise.all([document.fonts.load('400 100px "Black Han Sans"'),document.fonts.load('600 40px "IBM Plex Sans KR"')]).catch(()=>{}):Promise.resolve()).then(()=>{ drawCard(); $('cardPrev').src=$('cv').toDataURL('image/jpeg',.7); }); }; $('prevBox').classList.add('busy'); dp(); render._p=setTimeout(()=>$('prevBox').classList.remove('busy'),120);
       $('mCut').hidden=false; $('mCutKg').textContent=`최대 −${kgFmt(p.cutKg)}`;
     } else { $('mCut').hidden=true; $('saved').hidden=true; }
     $('pickMsg').textContent = msg;
